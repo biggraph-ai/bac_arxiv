@@ -1,0 +1,1 @@
+{"text": "```python\nfrom weight import lb_to_kg\n\n\ndef cost(lb, zone_no, per_kg=(0, 2.0, 3.0, 5.0)):\n    return round(lb_to_kg(lb) * per_kg[zone_no], 2)\n```", "input_tokens": 1078, "output_tokens": 150, "model": "gpt-5.2-2025-12-11", "latency": 2.2319218999982695}

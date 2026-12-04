@@ -1,0 +1,1 @@
+{"text": "```python\ndef clean_header(h):\n    return h.strip().lower().replace(' ', '_')\n```", "input_tokens": 527, "output_tokens": 96, "model": "gpt-5.4-2026-03-05", "latency": 1.853643700000248}

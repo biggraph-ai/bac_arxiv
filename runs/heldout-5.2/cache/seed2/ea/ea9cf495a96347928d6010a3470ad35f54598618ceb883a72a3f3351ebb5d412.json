@@ -1,0 +1,1 @@
+{"text": "```python\ndef hottest(readings):\n    \"\"\"\n    Return the highest temperature reading.\n\n    Behavior on empty input: raises ValueError (same as max([])).\n    \"\"\"\n    return max(readings)\n```", "input_tokens": 534, "output_tokens": 141, "model": "gpt-5.2-2025-12-11", "latency": 2.360797500001354}

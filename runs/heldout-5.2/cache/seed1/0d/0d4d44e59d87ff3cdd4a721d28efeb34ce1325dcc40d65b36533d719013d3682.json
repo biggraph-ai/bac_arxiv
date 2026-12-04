@@ -1,0 +1,1 @@
+{"text": "```python\ndef transpose(m):\n    # Handle empty matrix safely\n    if not m:\n        return []\n    # Transpose should produce a (cols x rows) matrix\n    return [[m[i][j] for i in range(len(m))] for j in range(len(m[0]))]\n```", "input_tokens": 626, "output_tokens": 162, "model": "gpt-5.2-2025-12-11", "latency": 2.8885324000002583}

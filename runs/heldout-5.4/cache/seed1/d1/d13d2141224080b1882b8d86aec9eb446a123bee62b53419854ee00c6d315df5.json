@@ -1,0 +1,1 @@
+{"text": "```python\ndef member_code(name, n):\n    return f\"{name[:3].upper()}-{n}\"\n```", "input_tokens": 535, "output_tokens": 115, "model": "gpt-5.4-2026-03-05", "latency": 2.5540182999975514}

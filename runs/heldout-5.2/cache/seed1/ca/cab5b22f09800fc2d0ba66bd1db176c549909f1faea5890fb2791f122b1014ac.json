@@ -1,0 +1,1 @@
+{"text": "```python\ndef zone(km):\n    if km <= 100:\n        return 1\n    if km <= 500:\n        return 2\n    return 3\n```", "input_tokens": 525, "output_tokens": 450, "model": "gpt-5.2-2025-12-11", "latency": 8.03761509999822}

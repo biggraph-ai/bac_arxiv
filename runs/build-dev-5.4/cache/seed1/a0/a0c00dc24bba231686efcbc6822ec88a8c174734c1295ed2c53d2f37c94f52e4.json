@@ -1,0 +1,1 @@
+{"text": "```python\ndef add(a, b):\n    return tuple(x + y for x, y in zip(a, b))\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n```", "input_tokens": 339, "output_tokens": 95, "model": "gpt-5.4-2026-03-05", "latency": 2.0546691999998075}

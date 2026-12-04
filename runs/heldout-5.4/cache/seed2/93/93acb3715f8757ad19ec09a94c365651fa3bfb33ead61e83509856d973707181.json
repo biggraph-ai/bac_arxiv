@@ -1,0 +1,1 @@
+{"text": "```python\n# percent.py\ndef percentages(counts):\n    total = sum(counts.values())\n    return {k: round(100 * v / total, 1) for k, v in counts.items()}\n\n\n# tally.py\ndef tally(answers):\n    out = {}\n    for a in answers:\n       ", "input_tokens": 534, "output_tokens": 582, "model": "gpt-5.4-2026-03-05", "latency": 8.122831900000165}

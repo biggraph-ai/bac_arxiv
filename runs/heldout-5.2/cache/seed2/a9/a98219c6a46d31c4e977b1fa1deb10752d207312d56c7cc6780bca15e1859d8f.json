@@ -1,0 +1,1 @@
+{"text": "```python\ndef label(name, zone_no):\n    return f\"{name.upper()} / Z{zone_no}\"\n```", "input_tokens": 1062, "output_tokens": 183, "model": "gpt-5.2-2025-12-11", "latency": 2.993902499998512}

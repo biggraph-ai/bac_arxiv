@@ -1,0 +1,1 @@
+{"text": "```python\ndef normalize(path):\n    # Ensure leading slash\n    if not path.startswith('/'):\n        path = '/' + path\n\n    # Collapse repeated slashes anywhere in the path\n    parts = [p for p in path.split('/') if p]\n    return '/' + '/'.join(parts)\n```", "input_tokens": 482, "output_tokens": 230, "model": "gpt-5.2-2025-12-11", "latency": 4.220820400001685}

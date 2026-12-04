@@ -1,0 +1,1 @@
+{"text": "```python\ndef shape(m):\n    return (len(m), len(m[0]) if m else 0)\n```", "input_tokens": 557, "output_tokens": 131, "model": "gpt-5.4-2026-03-05", "latency": 2.2184066000008897}

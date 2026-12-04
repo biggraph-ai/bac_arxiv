@@ -1,0 +1,1 @@
+{"text": "```python\ndef parse_date(s):\n    y, m, d = (int(x) for x in s.split(\"/\"))\n    # Return month/day as zero-padded strings so report.format_report() prints YYYY-MM-DD.\n    return (y, f\"{m:02d}\", f\"{d:02d}\")\n```", "input_tokens": 505, "output_tokens": 207, "model": "gpt-5.2-2025-12-11", "latency": 3.4952843000064604}

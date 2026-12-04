@@ -1,0 +1,1 @@
+{"text": "```python\ndef parse_line(line):\n    line = line.split('#', 1)[0].strip()\n    if not line:\n        return None\n    k, v = line.split('=', 1)\n    return k.strip(), v.strip()\n```", "input_tokens": 200, "output_tokens": 432, "model": "gpt-5.4-2026-03-05", "latency": 10.229397099989}

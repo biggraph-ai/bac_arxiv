@@ -1,0 +1,1 @@
+{"text": "EDIT catalog.py\n- Make search() compare query and titles case-insensitively.\n- Preserve returning the original title strings that match.\n\nEDIT loans.py\n- Change due_date() to add 14 days instead of 7.", "input_tokens": 225, "output_tokens": 101, "model": "gpt-5.4-2026-03-05", "latency": 1.9957470999979705}

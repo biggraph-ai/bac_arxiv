@@ -1,0 +1,1 @@
+{"text": "```python\nfrom dates import parse_date\n\n\ndef format_report(s):\n    y, m, d = parse_date(s)\n    return f'{y:04d}-{m + 1:02d}-{d:02d}'\n```", "input_tokens": 777, "output_tokens": 103, "model": "gpt-5.4-2026-03-05", "latency": 2.618397099999129}

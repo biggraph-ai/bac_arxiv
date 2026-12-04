@@ -1,0 +1,1 @@
+{"text": "```python\nimport re\n\n\ndef normalize(path: str) -> str:\n    if path is None:\n        return \"/\"\n\n    p = path if path.startswith(\"/\") else \"/\" + path\n    p = re.sub(r\"/+\", \"/\", p)  # collapse repeated slashes anywhere\n    return p or \"/\"\n```", "input_tokens": 325, "output_tokens": 324, "model": "gpt-5.2-2025-12-11", "latency": 5.223962600000959}

@@ -1,0 +1,1 @@
+{"text": "```python\ndef to_minutes(hhmm):\n    h, m = hhmm.split(':')\n    return int(h) * 60 + int(m)\n```", "input_tokens": 341, "output_tokens": 61, "model": "gpt-5.4-2026-03-05", "latency": 1.0629886000006081}

@@ -1,0 +1,1 @@
+{"text": "EDIT average.py\nEDIT letter.py\naverage.py: change `//` to `/` so `mean_score()` returns the exact mean.\nletter.py: make the grade thresholds inclusive at 90, 80, and 70.\nletter.py: use `>= 90`, `>= 80`, `>= 70`, else `'F'`.", "input_tokens": 277, "output_tokens": 123, "model": "gpt-5.4-2026-03-05", "latency": 2.326552400001674}

@@ -1,0 +1,1 @@
+{"text": "```python\ndef parse_date(s):\n    y, m, d = (int(x) for x in s.strip().split('/'))\n    # Months are 1-based (January == 1), so do not adjust.\n    return (y, m, d)\n```", "input_tokens": 730, "output_tokens": 125, "model": "gpt-5.2-2025-12-11", "latency": 2.6941071999899577}

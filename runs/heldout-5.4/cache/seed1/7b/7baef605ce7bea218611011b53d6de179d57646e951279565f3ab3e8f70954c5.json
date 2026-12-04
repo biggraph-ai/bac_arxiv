@@ -1,0 +1,1 @@
+{"text": "```python\ndef normalize(path):\n    path = '' if path is None else str(path)\n    if not path.startswith('/'):\n        path = '/' + path\n\n    parts = [part for part in path.split('/') if part]\n    return '/' + '/'.join(parts) if parts else '/'\n```", "input_tokens": 303, "output_tokens": 141, "model": "gpt-5.4-2026-03-05", "latency": 2.3862117000026046}

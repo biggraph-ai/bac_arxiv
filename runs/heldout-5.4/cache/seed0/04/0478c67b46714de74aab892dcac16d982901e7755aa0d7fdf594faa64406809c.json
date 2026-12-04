@@ -1,0 +1,1 @@
+{"text": "```python\nimport hashlib\n\n\ndef digest(pw):\n    return hashlib.sha256(pw.encode()).hexdigest()\n```", "input_tokens": 720, "output_tokens": 198, "model": "gpt-5.4-2026-03-05", "latency": 3.577542099999846}

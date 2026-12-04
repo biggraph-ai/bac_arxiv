@@ -1,0 +1,1 @@
+{"text": "```python\ndef parse_date(s):\n    y, m, d = (int(x) for x in s.split(\"/\"))\n    # Return canonical, zero-padded components and keep month 1-based.\n    return (f\"{y:04d}\", f\"{m:02d}\", f\"{d:02d}\")\n```", "input_tokens": 403, "output_tokens": 1277, "model": "gpt-5.2-2025-12-11", "latency": 19.117956400004914}

@@ -1,0 +1,1 @@
+{"text": "```python\ndef seconds(ms):\n    return ms / 1000\n```", "input_tokens": 757, "output_tokens": 128, "model": "gpt-5.2-2025-12-11", "latency": 2.1734149000003526}

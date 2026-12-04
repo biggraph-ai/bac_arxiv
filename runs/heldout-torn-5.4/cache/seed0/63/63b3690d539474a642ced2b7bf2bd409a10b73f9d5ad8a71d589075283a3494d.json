@@ -1,0 +1,1 @@
+{"text": "```python\ndef apply_discount(total, pct):\n    if pct > 1:\n        pct = pct / 100\n    return total * (1 - pct)\n```", "input_tokens": 550, "output_tokens": 103, "model": "gpt-5.4-2026-03-05", "latency": 2.216575999998895}

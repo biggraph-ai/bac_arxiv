@@ -1,0 +1,1 @@
+{"text": "```python\ndef matmul(a, b):\n    rows, shared, cols = len(a), len(b), len(b[0])\n    return [\n        [sum(a[i][t] * b[t][j] for t in range(shared)) for j in range(cols)]\n        for i in range(rows)\n    ]\n```", "input_tokens": 354, "output_tokens": 123, "model": "gpt-5.4-2026-03-05", "latency": 2.57958740000322}

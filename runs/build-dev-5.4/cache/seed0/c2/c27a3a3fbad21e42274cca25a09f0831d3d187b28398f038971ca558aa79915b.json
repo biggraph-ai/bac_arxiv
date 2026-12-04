@@ -1,0 +1,1 @@
+{"text": "```python\ndef ledger_balance(entries):\n    total = 0\n    for kind, amount in entries:\n        if kind == \"fee\":\n            total -= amount\n        else:\n            total += amount\n    return total\n```", "input_tokens": 326, "output_tokens": 125, "model": "gpt-5.4-2026-03-05", "latency": 2.14256110000008}

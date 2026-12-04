@@ -1,0 +1,1 @@
+{"text": "```python\ndef top_words(counts, k):\n    return [w for w, c in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:k]]\n```", "input_tokens": 478, "output_tokens": 84, "model": "gpt-5.4-2026-03-05", "latency": 1.6241995000000315}

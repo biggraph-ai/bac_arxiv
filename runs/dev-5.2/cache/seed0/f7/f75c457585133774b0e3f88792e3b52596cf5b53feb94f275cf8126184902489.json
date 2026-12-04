@@ -1,0 +1,1 @@
+{"text": "```python\ndef parse_date(s: str) -> tuple[int, int, int]:\n    y, m, d = (int(x) for x in s.split(\"/\"))\n    return (y, m, d)\n\n\ndef format_report(s: str) -> str:\n    y, m, d = parse_date(s)\n    return f\"{y:04d}-{m:02d}-{d:02d}\"\n```", "input_tokens": 761, "output_tokens": 959, "model": "gpt-5.2-2025-12-11", "latency": 15.01053420000244}

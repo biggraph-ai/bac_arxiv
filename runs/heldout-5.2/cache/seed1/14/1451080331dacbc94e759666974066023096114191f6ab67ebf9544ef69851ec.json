@@ -1,0 +1,1 @@
+{"text": "```python\ndef normalize(path: str) -> str:\n    # Ensure leading slash\n    p = path if path.startswith('/') else '/' + path\n\n    # Collapse repeated slashes anywhere in the path\n    while '//' in p:\n        p = p.replace('//', '/')\n\n    return p\n```", "input_tokens": 482, "output_tokens": 215, "model": "gpt-5.2-2025-12-11", "latency": 3.67850449999969}

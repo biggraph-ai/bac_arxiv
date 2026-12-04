@@ -1,0 +1,1 @@
+{"text": "```python\ndef normalize(path):\n    parts = [part for part in path.split('/') if part]\n    return '/' + '/'.join(parts)\n```", "input_tokens": 291, "output_tokens": 142, "model": "gpt-5.4-2026-03-05", "latency": 3.3205053999990923}

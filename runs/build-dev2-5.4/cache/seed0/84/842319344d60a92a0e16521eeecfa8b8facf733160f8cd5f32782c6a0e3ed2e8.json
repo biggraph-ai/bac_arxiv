@@ -1,0 +1,1 @@
+{"text": "```python\ndef round2(x):\n    return round(x + 0.0, 2)\n```", "input_tokens": 514, "output_tokens": 90, "model": "gpt-5.4-2026-03-05", "latency": 1.7344114999996236}

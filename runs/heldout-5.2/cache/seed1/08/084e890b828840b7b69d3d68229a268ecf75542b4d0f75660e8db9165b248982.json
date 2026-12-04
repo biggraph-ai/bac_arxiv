@@ -1,0 +1,1 @@
+{"text": "```python\nimport re\n\n\ndef normalize(path):\n    path = path if path.startswith('/') else '/' + path\n    return re.sub(r'/+', '/', path)\n```", "input_tokens": 333, "output_tokens": 480, "model": "gpt-5.2-2025-12-11", "latency": 6.887915999999677}

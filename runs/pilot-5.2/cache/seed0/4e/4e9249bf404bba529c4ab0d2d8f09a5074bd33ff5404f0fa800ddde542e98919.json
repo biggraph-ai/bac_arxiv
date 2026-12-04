@@ -1,0 +1,1 @@
+{"text": "```python\nfrom dates import parse_date\n\n\ndef format_report(s):\n    # Parse directly to avoid the off-by-one month bug in dates.parse_date().\n    y, m, d = (int(x) for x in s.split('/'))\n    return f\"{y:04d}-{m:02d}-{d:02d}\"\n```", "input_tokens": 505, "output_tokens": 877, "model": "gpt-5.2-2025-12-11", "latency": 13.40285510000831}

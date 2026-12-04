@@ -1,0 +1,1 @@
+{"text": "```python\ndef c_to_f(c):\n    return c * 9 / 5 + 32\n```", "input_tokens": 283, "output_tokens": 48, "model": "gpt-5.2-2025-12-11", "latency": 1.2273476000009396}

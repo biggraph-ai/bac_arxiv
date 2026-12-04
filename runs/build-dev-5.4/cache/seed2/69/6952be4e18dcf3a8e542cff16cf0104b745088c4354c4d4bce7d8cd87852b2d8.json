@@ -1,0 +1,1 @@
+{"text": "```python\n# timeparse.py\ndef to_minutes(hhmm):\n    h, m = hhmm.split(':')\n    return int(h) * 60 + int(m)\n\n\n# overlap.py\ndef overlaps(a, b):\n    return a[0] < b[1] and b[0] < a[1]\n```", "input_tokens": 364, "output_tokens": 207, "model": "gpt-5.4-2026-03-05", "latency": 3.544845500000065}

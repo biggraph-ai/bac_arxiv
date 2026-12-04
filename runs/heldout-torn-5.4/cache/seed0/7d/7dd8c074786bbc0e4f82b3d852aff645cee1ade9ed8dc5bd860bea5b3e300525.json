@@ -1,0 +1,1 @@
+{"text": "```python\ndef search(titles, query):\n    q = query.casefold()\n    return [t for t in titles if q in t.casefold()]\n```", "input_tokens": 279, "output_tokens": 113, "model": "gpt-5.4-2026-03-05", "latency": 1.9351935000013327}

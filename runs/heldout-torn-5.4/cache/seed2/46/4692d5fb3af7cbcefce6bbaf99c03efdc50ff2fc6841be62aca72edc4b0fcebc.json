@@ -1,0 +1,1 @@
+{"text": "```python\ndef search(titles, query):\n    query_lower = query.lower()\n    return [t for t in titles if query_lower in t.lower()]\n```", "input_tokens": 279, "output_tokens": 53, "model": "gpt-5.4-2026-03-05", "latency": 1.186229999999341}

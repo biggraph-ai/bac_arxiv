@@ -1,0 +1,1 @@
+{"text": "```python\ndef transpose(m):\n    if not m:\n        return []\n    # assume rectangular matrix\n    return [list(row) for row in zip(*m)]\n```", "input_tokens": 418, "output_tokens": 98, "model": "gpt-5.2-2025-12-11", "latency": 2.4218550000005052}

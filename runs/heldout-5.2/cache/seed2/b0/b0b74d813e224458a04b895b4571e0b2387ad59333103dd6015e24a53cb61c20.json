@@ -1,0 +1,1 @@
+{"text": "```python\ndef transpose(m):\n    \"\"\"\n    Return the transpose of matrix m.\n\n    Works for non-square matrices. For an m with shape (rows, cols),\n    the result has shape (cols, rows).\n   ", "input_tokens": 659, "output_tokens": 918, "model": "gpt-5.2-2025-12-11", "latency": 13.078237400000944}

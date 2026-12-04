@@ -1,0 +1,1 @@
+{"text": "```python\ndef c_to_f(c):\n    \"\"\"\n    Convert Celsius to Fahrenheit.\n\n    Formula: F = (C * 9/5) + 32\n    \"\"\"\n    f = (c", "input_tokens": 539, "output_tokens": 424, "model": "gpt-5.2-2025-12-11", "latency": 7.586848800001462}

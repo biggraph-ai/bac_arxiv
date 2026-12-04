@@ -1,0 +1,1 @@
+{"text": "```python\nimport re\n\n\ndef slugify(text: str) -> str:\n    \"\"\"\n    Lowercase the input, drop punctuation, and join words with single hyphens.\n    \"\"\"\n    words = re.findall(r\"[^\\W_]+\", text.lower(), flags=re.UNICODE)\n    return \"-\".join(words)\n```", "input_tokens": 109, "output_tokens": 278, "model": "gpt-5.2-2025-12-11", "latency": 5.825652600004105}

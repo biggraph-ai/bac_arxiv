@@ -1,0 +1,1 @@
+{"text": "```python\ndef load_answers(text):\n    return [l.strip().lower() for l in text.splitlines() if l.strip()]\n```", "input_tokens": 506, "output_tokens": 341, "model": "gpt-5.4-2026-03-05", "latency": 5.501438399998733}

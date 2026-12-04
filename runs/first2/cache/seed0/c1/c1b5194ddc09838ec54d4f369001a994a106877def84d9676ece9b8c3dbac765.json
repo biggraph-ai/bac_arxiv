@@ -1,0 +1,1 @@
+{"text": "```python\nimport re\nimport string\n\n\ndef slugify(text):\n    text = text.lower()\n    text = text.translate(str.maketrans(\"\", \"\", string.punctuation))\n    return re.sub(r\"\\s+\", \"-\", text).strip(\"-\")\n```", "input_tokens": 109, "output_tokens": 69, "model": "gpt-5.4-2026-03-05", "latency": 1.647952899998927}

@@ -1,0 +1,1 @@
+{"text": "```python\ndef load_answers(text):\n    # Normalize answers early so downstream tallying treats variants equally\n    # (e.g., \"Yes\", \" yes \", \"YES\" -> \"yes\").\n    return [l.strip().lower() for l in text.splitlines() if l.strip()]\n```", "input_tokens": 535, "output_tokens": 454, "model": "gpt-5.2-2025-12-11", "latency": 8.262728900001093}

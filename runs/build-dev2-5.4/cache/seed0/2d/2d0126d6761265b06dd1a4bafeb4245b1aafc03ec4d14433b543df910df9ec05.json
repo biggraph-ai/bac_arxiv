@@ -1,0 +1,1 @@
+{"text": "```python\n# tokens.py\ndef tokenize(text):\n    return text.lower().split()\n\n\n# top.py\ndef top_words(counts, k):\n    return [w for w, c in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))][:k]\n```", "input_tokens": 527, "output_tokens": 516, "model": "gpt-5.4-2026-03-05", "latency": 7.55067599999893}

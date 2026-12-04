@@ -1,0 +1,1 @@
+{"text": "```python\nfrom paths import normalize\n\n\ndef match_route(routes, path):\n    p = normalize(path)\n\n    while '//' in p:\n        p = p.replace('//', '/')\n\n    if p != '/' and p.endswith('/'):\n        p = p[:-1]\n\n    return p if p in routes else None\n```", "input_tokens": 303, "output_tokens": 192, "model": "gpt-5.4-2026-03-05", "latency": 3.3922691000007035}

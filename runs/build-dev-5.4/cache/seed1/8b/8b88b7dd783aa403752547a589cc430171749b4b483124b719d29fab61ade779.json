@@ -1,0 +1,1 @@
+{"text": "```python\ndef coerce(s):\n    try:\n        return int(s)\n    except ValueError:\n        try:\n            return float(s)\n        except ValueError:\n            return s\n```", "input_tokens": 334, "output_tokens": 131, "model": "gpt-5.4-2026-03-05", "latency": 2.188239199999998}

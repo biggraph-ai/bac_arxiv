@@ -1,0 +1,1 @@
+{"text": "```python\ndef merge(iv):\n    out = []\n    for a, b in sorted(iv, key=lambda x: x[0]):\n        if out and a <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], b)\n        else:\n            out.append([a, b])\n    return out\n```", "input_tokens": 151, "output_tokens": 89, "model": "gpt-5.4-2026-03-05", "latency": 1.7894307999958983}

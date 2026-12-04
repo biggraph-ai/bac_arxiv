@@ -1,0 +1,1 @@
+{"text": "EDIT timeparse.py\nEDIT overlap.py\ntimeparse.py: parse \"HH:MM\" as hours*60 + minutes, not hours*100 + minutes.\noverlap.py: use strict comparisons so touching intervals are not counted as overlapping.\noverlap.py: equivalent rule is a[0] < b[1] and b[0] < a[1].", "input_tokens": 281, "output_tokens": 144, "model": "gpt-5.4-2026-03-05", "latency": 2.0838788999990356}

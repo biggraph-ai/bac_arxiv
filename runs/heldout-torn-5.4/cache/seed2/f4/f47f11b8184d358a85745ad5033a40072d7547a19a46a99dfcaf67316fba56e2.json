@@ -1,0 +1,1 @@
+{"text": "EDIT percent.py\nEDIT tally.py\n- percent.py: round percentages to 1 decimal place instead of using int truncation.\n- tally.py: normalize each answer with strip().lower() before counting.\n", "input_tokens": 261, "output_tokens": 90, "model": "gpt-5.4-2026-03-05", "latency": 2.179476199999044}

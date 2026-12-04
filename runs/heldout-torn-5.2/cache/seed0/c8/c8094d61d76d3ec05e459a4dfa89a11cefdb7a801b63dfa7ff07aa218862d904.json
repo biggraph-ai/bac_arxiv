@@ -1,0 +1,1 @@
+{"text": "```python\ndef meets_policy(pw, min_len=8):\n    return len(pw) >= min_len\n```", "input_tokens": 372, "output_tokens": 49, "model": "gpt-5.2-2025-12-11", "latency": 1.4679660000001604}

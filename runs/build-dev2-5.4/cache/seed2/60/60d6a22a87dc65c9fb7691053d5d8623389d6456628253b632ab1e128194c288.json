@@ -1,0 +1,1 @@
+{"text": "```python\nfrom split import split_row\nfrom coerce import coerce\n\n\ndef read_table(text):\n    lines = [l for l in text.splitlines() if l.strip()]\n    head = split_row(lines[0])\n    return [dict(zip(head, map(coerce, split_row(l)))) for l in lines[1:]]\n```", "input_tokens": 527, "output_tokens": 592, "model": "gpt-5.4-2026-03-05", "latency": 8.894882399999915}

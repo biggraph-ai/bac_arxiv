@@ -1,0 +1,1 @@
+{"text": "```python\ndef letter(score):\n    if score >= 90:\n        return 'A'\n    if score >= 80:\n        return 'B'\n    if score >= 70:\n        return 'C'\n    return 'F'\n```", "input_tokens": 367, "output_tokens": 71, "model": "gpt-5.4-2026-03-05", "latency": 1.4045145999989472}

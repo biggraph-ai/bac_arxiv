@@ -1,0 +1,1 @@
+{"text": "EDIT mat.py\nEDIT mul.py\nmat.py: make transpose iterate output rows over columns and output cols over rows, so non-square matrices transpose correctly.\nmul.py: compute a[i][t] * b[t][j] and sum t over the shared inner dimension; keep result shape rows(a) x cols(b).", "input_tokens": 286, "output_tokens": 168, "model": "gpt-5.4-2026-03-05", "latency": 3.48336769999878}

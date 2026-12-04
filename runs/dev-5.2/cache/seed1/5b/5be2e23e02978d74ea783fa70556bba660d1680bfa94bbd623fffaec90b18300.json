@@ -1,0 +1,1 @@
+{"text": "```python\nfrom dates import parse_date\n\n\ndef format_report(s: str) -> str:\n    y, m, d = parse_date(s)\n    # Compensate for parse_date() returning month off by one (0-11 instead of 1-12).\n    m += 1\n    return f\"{y:04d}-{m:02d}-{d:02d}\"\n```", "input_tokens": 331, "output_tokens": 851, "model": "gpt-5.2-2025-12-11", "latency": 12.545346800005063}

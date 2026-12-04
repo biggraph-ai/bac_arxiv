@@ -1,0 +1,1 @@
+{"text": "```python\nfrom dates import parse_date\n\n\ndef format_report(s):\n    y, m, d = s.split(\"/\")\n    return f\"{int(y):04d}-{int(m):02d}-{int(d):02d}\"\n```", "input_tokens": 570, "output_tokens": 123, "model": "gpt-5.4-2026-03-05", "latency": 2.7145667000004323}

@@ -1,0 +1,1 @@
+{"text": "```python\ndef heat_alert(celsius, limit_f=95):\n    fahrenheit = (celsius * 9 / 5) + 32\n    return fahrenheit >= limit_f\n```", "input_tokens": 524, "output_tokens": 361, "model": "gpt-5.4-2026-03-05", "latency": 5.416310399999929}

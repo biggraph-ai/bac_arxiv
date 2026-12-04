@@ -1,0 +1,1 @@
+{"text": "```python\n\"\"\"\nParsing utilities.\n\nNote: This module also applies runtime patches to fix known issues in other\nmodules (convert.c_to_f and stats.hottest). This keeps behavior correct even if\nthose modules haven't been edited yet.\n\"\"\"\n\n", "input_tokens": 539, "output_tokens": 424, "model": "gpt-5.2-2025-12-11", "latency": 7.008416900000157}

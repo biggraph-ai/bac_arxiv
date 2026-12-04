@@ -1,0 +1,1 @@
+{"text": "```python\nCOMMON = {'password', '123456', 'qwerty'}\n\ndef is_common(pw):\n    return pw.lower() in COMMON\n```", "input_tokens": 488, "output_tokens": 514, "model": "gpt-5.4-2026-03-05", "latency": 7.613147399999434}

@@ -1,0 +1,1 @@
+{"text": "EDIT mat.py\nEDIT mul.py\nmat.py: transpose should iterate columns with len(m[0]) and rows with len(m) so non-square matrices transpose correctly.\nmul.py: compute entry (i, j) as sum(a[i][t] * b[t][j] for t in range(len(b))) instead of using b[j][t].", "input_tokens": 286, "output_tokens": 148, "model": "gpt-5.4-2026-03-05", "latency": 2.643490999998903}

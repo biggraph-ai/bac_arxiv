@@ -1,0 +1,1 @@
+{"text": "```python\ndef parse_date(s):\n    parts = [p.strip() for p in s.split(\"/\")]\n    if len(parts) != 3:\n        raise ValueError(f\"Invalid date format: {s!r} (expected 'YYYY/M/D')\")\n\n    y, m, d = (int(x) for x in parts)\n    return (y, m, d)\n```", "input_tokens": 657, "output_tokens": 209, "model": "gpt-5.2-2025-12-11", "latency": 3.6575927999947453}

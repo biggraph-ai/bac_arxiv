@@ -1,0 +1,1 @@
+{"text": "```python\nfrom discount import apply_discount\nfrom tax import add_tax\n\n\ndef checkout(subtotal, pct, rate):\n    discounted_subtotal = subtotal * (1 - pct / 100)\n    return round(add_tax(discounted_subtotal, rate), 2)\n```", "input_tokens": 550, "output_tokens": 215, "model": "gpt-5.4-2026-03-05", "latency": 4.3603917000000365}

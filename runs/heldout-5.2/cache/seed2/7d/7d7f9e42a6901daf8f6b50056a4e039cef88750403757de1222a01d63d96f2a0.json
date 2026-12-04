@@ -1,0 +1,1 @@
+{"text": "```python\ndef percentages(counts):\n    total", "input_tokens": 535, "output_tokens": 544, "model": "gpt-5.2-2025-12-11", "latency": 9.185841399998026}

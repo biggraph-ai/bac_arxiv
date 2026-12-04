@@ -1,0 +1,1 @@
+{"text": "EDIT poly.py\nEDIT vec.py\npoly.py: include the closing edge from the last point back to the first in perimeter().\nvec.py: change dot() to sum pairwise products x * y, not x + y.", "input_tokens": 285, "output_tokens": 111, "model": "gpt-5.4-2026-03-05", "latency": 2.049952999999732}

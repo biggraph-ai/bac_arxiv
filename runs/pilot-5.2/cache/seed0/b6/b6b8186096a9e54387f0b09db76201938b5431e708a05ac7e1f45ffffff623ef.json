@@ -1,0 +1,1 @@
+{"text": "```python\ndef format_report(s: str) -> str:\n    y_s, m_s, d_s = s.split(\"/\")\n    y = int(y_s)\n    m = int(m_s)\n    d = int(d_s)\n    return f\"{y:04d}-{m:02d}-{d:02d}\"\n```", "input_tokens": 725, "output_tokens": 553, "model": "gpt-5.2-2025-12-11", "latency": 9.20205280000664}

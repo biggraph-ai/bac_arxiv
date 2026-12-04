@@ -1,0 +1,1 @@
+{"text": "```python\ndef initials(name):\n    return ''.join(p[0].upper() for p in name.split())\n```", "input_tokens": 465, "output_tokens": 353, "model": "gpt-5.4-2026-03-05", "latency": 6.200052700001834}

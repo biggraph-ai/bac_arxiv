@@ -1,0 +1,1 @@
+{"text": "```python\ndef matmul(a, b):\n    n, k, p = len(a), len(a[0]), len(b[0])\n    return [[sum(a[i][t] * b[t][j] for t in range(k)) for j in range(p)] for i in range(n)]\n```", "input_tokens": 572, "output_tokens": 119, "model": "gpt-5.4-2026-03-05", "latency": 1.637533799999801}

@@ -1,0 +1,1 @@
+{"text": "```python\ndef transpose(m):\n    if not m:\n        return []\n    return [[m[r][c] for r in range(len(m))] for c in range(len(m[0]))]\n```", "input_tokens": 389, "output_tokens": 81, "model": "gpt-5.2-2025-12-11", "latency": 1.7419575999992958}

@@ -1,0 +1,59 @@
+// Read a file, patch it, gate the patch, write it, and verify the result.
+// Bindings (Python callables) supply the bodies of patch, validate and verify.
+
+workflow fix_foo {
+  budget tokens 200000, calls 40, latency 900s;
+  retry 3;
+  repairs 3;
+
+  read  r0 = file "foo.py";                        // pre-write snapshot
+  llm   patch(r0);
+  guard validate(patch);                           // gating guard: approves the payload
+  write w(validate) to file "foo.py" using overwrite reconstruct from_state;
+  read  r1 = file "foo.py" after w;                // post-write version (state edge)
+  guard verify(r1) terminal diagnostics pytest;
+
+  scenario "clean run" {
+    given file "foo.py" = "orig";
+    expect status PASS;
+    expect calls 1;
+    expect runs patch 1;
+  }
+
+  scenario "write lands, acknowledgment lost: retried, not regenerated (test 51)" {
+    given file "foo.py" = "orig";
+    fault timeout_after on w;
+    expect success true;
+    expect calls 1;
+    expect runs patch 1;
+    expect repairs 0;
+  }
+
+  scenario "write times out before landing: same payload re-sent (test 53)" {
+    given file "foo.py" = "orig";
+    fault timeout_before on w;
+    expect success true;
+    expect calls 2;
+    expect runs patch 1;
+  }
+
+  scenario "transient error on the verify read: retried in place (test 43)" {
+    given file "foo.py" = "orig";
+    fault transient on r1;
+    expect success true;
+    expect retries 1;
+    expect runs patch 1;
+  }
+
+  scenario "verify keeps timing out: 3 retries, then the patch LLM is repaired (test 54)" {
+    given file "foo.py" = "orig";
+    fault timeout on r1;
+    fault timeout on r1;
+    fault timeout on r1;
+    fault timeout on r1;
+    expect success true;
+    expect retries 3;
+    expect repairs 1;
+    expect runs patch 2;
+  }
+}

@@ -1,0 +1,1 @@
+{"text": "```python\ndef member_code(name, n):\n    name = (name or \"\").strip()\n    letters = [c for c in name if c.isalpha()]\n    prefix = \"\".join(letters)[:3].upper()\n    prefix = prefix.ljust(3, \"X\")\n    return f\"{prefix}-{int(n):04d}\"\n```", "input_tokens": 570, "output_tokens": 332, "model": "gpt-5.2-2025-12-11", "latency": 5.280792800000199}

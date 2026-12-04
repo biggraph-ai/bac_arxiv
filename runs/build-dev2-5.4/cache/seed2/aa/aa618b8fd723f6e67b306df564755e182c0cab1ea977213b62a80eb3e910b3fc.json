@@ -1,0 +1,1 @@
+{"text": "```python\ndef simple_interest(principal, rate, years):\n    return principal * rate * years\n```", "input_tokens": 432, "output_tokens": 154, "model": "gpt-5.4-2026-03-05", "latency": 2.7670806999994966}

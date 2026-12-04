@@ -1,0 +1,1 @@
+{"text": "```python\ndef percentages(counts):\n    total = sum(counts.values())\n    if total == 0:\n        return {k: 0.0 for k in counts}\n    return {k: round(100.0 * v / total, 1) for k, v in counts.items()}\n```", "input_tokens": 545, "output_tokens": 114, "model": "gpt-5.2-2025-12-11", "latency": 1.9455097999998543}

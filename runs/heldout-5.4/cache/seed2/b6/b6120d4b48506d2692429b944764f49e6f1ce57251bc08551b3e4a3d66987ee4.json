@@ -1,0 +1,1 @@
+{"text": "```python\ndef rank(names_scores):\n    return [n for n, s in sorted(names_scores, key=lambda x: (-x[1], x[0]))]\n```", "input_tokens": 353, "output_tokens": 94, "model": "gpt-5.4-2026-03-05", "latency": 1.9865226000001712}

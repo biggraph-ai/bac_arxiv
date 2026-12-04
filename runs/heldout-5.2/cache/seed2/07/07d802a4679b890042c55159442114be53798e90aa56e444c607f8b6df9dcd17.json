@@ -1,0 +1,1 @@
+{"text": "```python\ndef run_all(queue, n):\n    \"\"\"Pop and return `n` jobs from `queue`, in the order they are popped.\"\"\"\n    return [queue.pop() for _ in range(n)]\n```", "input_tokens": 1049, "output_tokens": 843, "model": "gpt-5.2-2025-12-11", "latency": 12.56051540000044}

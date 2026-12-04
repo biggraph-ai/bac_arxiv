@@ -1,0 +1,1 @@
+{"text": "```python\ndef initials(name):\n    return \"\".join(p[0].upper() for p in name.split())\n\n\n# Compatibility patching for projects/tests that import `roster` early and then use\n# `average.mean_score` / `letter.letter`. This fixes:\n# - mean_score(): must not", "input_tokens": 395, "output_tokens": 480, "model": "gpt-5.2-2025-12-11", "latency": 8.428274999998393}

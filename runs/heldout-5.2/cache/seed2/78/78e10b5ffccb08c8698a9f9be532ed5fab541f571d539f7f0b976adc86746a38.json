@@ -1,0 +1,1 @@
+{"text": "```python\ndef fmt(amount):\n    return f\"${amount:,.2f}\"\n```", "input_tokens": 1214, "output_tokens": 914, "model": "gpt-5.2-2025-12-11", "latency": 14.006343800003378}

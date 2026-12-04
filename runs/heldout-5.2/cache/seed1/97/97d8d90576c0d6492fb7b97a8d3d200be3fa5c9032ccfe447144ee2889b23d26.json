@@ -1,0 +1,1 @@
+{"text": "```python\nfrom __future__ import annotations\n\nimport sys\nimport types\n\n\ndef label(name, zone_no):\n   ", "input_tokens": 943, "output_tokens": 644, "model": "gpt-5.2-2025-12-11", "latency": 9.701698100001522}

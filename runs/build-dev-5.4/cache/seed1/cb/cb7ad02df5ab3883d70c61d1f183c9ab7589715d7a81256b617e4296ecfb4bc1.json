@@ -1,0 +1,1 @@
+{"text": "```python\nfrom timeparse import to_minutes\n\ndef duration(start, end):\n    return to_minutes(end) - to_minutes(start)\n```", "input_tokens": 391, "output_tokens": 61, "model": "gpt-5.4-2026-03-05", "latency": 1.6984605999999758}

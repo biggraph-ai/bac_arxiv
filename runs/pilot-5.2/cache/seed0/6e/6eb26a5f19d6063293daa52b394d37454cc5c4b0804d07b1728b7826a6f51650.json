@@ -1,0 +1,1 @@
+{"text": "```python\ndef parse_date(s):\n    y_str, m_str, d_str = (x.strip() for x in s.split('/'))\n    y = y_str.zfill(4)\n    m = str(int(m_str)).zfill(2)\n    d = str(int(d_str)).zfill(2)\n    return (y, m, d)\n```", "input_tokens": 505, "output_tokens": 330, "model": "gpt-5.2-2025-12-11", "latency": 6.45060039999953}

@@ -1,0 +1,1 @@
+{"text": "```python\ndef backoff(attempt):\n    return 2 ** attempt\n```", "input_tokens": 338, "output_tokens": 130, "model": "gpt-5.4-2026-03-05", "latency": 2.796464900005958}

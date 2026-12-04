@@ -1,0 +1,1 @@
+{"text": "```python\ndef order_total(lines, prices):\n    return sum(prices[name] * qty for name, qty in lines)\n```", "input_tokens": 343, "output_tokens": 61, "model": "gpt-5.4-2026-03-05", "latency": 1.3262791000001926}

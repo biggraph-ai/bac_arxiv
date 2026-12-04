@@ -1,0 +1,1 @@
+{"text": "```python\ndef hottest(readings):\n    return max(readings)\n```", "input_tokens": 427, "output_tokens": 80, "model": "gpt-5.4-2026-03-05", "latency": 1.7064668999992136}

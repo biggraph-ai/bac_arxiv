@@ -1,0 +1,1 @@
+{"text": "```python\nimport re\n\n\ndef slugify(text):\n    text = text.lower()\n    words = re.findall(r\"[a-z0-9]+\", text)\n    return \"-\".join(words)\n```", "input_tokens": 109, "output_tokens": 59, "model": "gpt-5.4-2026-03-05", "latency": 2.727035600000818}

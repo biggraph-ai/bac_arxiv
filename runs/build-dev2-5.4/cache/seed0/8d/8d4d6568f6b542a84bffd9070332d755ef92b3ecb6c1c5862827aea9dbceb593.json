@@ -1,0 +1,1 @@
+{"text": "EDIT poly.py\nEDIT vec.py\npoly.py: include the closing segment from the last point back to the first when summing polygon edge lengths.\nvec.py: change dot() to sum pairwise products x * y instead of x + y.", "input_tokens": 285, "output_tokens": 80, "model": "gpt-5.4-2026-03-05", "latency": 2.048867800000153}

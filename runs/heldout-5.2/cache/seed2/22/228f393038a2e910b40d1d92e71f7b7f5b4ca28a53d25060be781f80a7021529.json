@@ -1,0 +1,1 @@
+{"text": "```python\nimport re\n\n\n_NUMBER_RE = re.compile(\n    r\"\"\"\n    [-+]?                                  # optional sign\n    (?:\n        (?:\\d+(?:\\.\\d*)?)                  # 12 or 12. or 12", "input_tokens": 550, "output_tokens": 424, "model": "gpt-5.2-2025-12-11", "latency": 6.2177418999999645}

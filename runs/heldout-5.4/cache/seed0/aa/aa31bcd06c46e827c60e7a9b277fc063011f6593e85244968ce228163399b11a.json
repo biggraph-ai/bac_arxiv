@@ -1,0 +1,1 @@
+{"text": "```python\ndef identity(n):\n    return [[1 if i == j else 0 for j in range(n)] for i in range(n)]\n```", "input_tokens": 551, "output_tokens": 155, "model": "gpt-5.4-2026-03-05", "latency": 3.494784800001071}

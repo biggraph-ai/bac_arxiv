@@ -1,0 +1,1 @@
+{"text": "```python\ndef median(xs):\n    ys = sorted(xs)\n    n = len(ys)\n    mid = n // 2\n\n    if n % 2 == 1:\n        return ys[mid]\n\n    return (ys[mid - 1] + ys[mid]) / 2\n```", "input_tokens": 107, "output_tokens": 79, "model": "gpt-5.4-2026-03-05", "latency": 1.6077241000020877}

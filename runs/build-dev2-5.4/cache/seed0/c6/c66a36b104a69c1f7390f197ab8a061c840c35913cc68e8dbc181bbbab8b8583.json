@@ -1,0 +1,1 @@
+{"text": "```python\ndef overlaps(a, b):\n    return a[0] < b[1] and b[0] < a[1]\n```", "input_tokens": 335, "output_tokens": 121, "model": "gpt-5.4-2026-03-05", "latency": 2.04527969999981}

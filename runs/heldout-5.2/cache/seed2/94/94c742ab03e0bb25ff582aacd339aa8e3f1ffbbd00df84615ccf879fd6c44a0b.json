@@ -1,0 +1,1 @@
+{"text": "```python\ndef mean_score(scores):\n    if not scores:\n        raise ValueError(\"scores must be a non-empty sequence\")\n    return sum(scores) / len(scores)\n```", "input_tokens": 395, "output_tokens": 133, "model": "gpt-5.2-2025-12-11", "latency": 2.432126200001221}

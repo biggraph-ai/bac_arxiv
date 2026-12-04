@@ -1,0 +1,1 @@
+{"text": "```python\ndef bar(n):\n    return \"#\" * n\n```", "input_tokens": 567, "output_tokens": 342, "model": "gpt-5.2-2025-12-11", "latency": 6.189302500002668}

@@ -1,0 +1,1 @@
+{"text": "```python\nimport re\n\n\ndef slugify(text):\n    words = re.split(r\"[^a-z0-9]+\", text.lower())\n    words = [w for w in words if w]\n    return \"-\".join(words)\n```", "input_tokens": 109, "output_tokens": 232, "model": "gpt-5.2-2025-12-11", "latency": 4.022064100005082}

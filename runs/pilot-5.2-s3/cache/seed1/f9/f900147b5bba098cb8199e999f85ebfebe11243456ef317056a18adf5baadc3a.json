@@ -1,0 +1,1 @@
+{"text": "```python\nfrom dates import parse_date\n\n\ndef format_report(s):\n    y, m, d = parse_date(s)\n    # parse_date() returns a zero-based month; convert back to 1-based and pad.\n    return f\"{y:04d}-{m + 1:02d}-{d:02d}\"\n```", "input_tokens": 505, "output_tokens": 177, "model": "gpt-5.2-2025-12-11", "latency": 3.544913500008988}

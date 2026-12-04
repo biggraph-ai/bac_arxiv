@@ -1,0 +1,1 @@
+{"text": "```python\ndef c_to_f(c):\n    \"\"\"\n    Convert Celsius to Fahrenheit.\n\n    Sanity checks (to prevent regressions):\n      - c_to_f(0) == 32\n      - c_to_f(100) == 212\n    \"\"\"\n    return c * 9 / 5 + 32\n```", "input_tokens": 319, "output_tokens": 215, "model": "gpt-5.2-2025-12-11", "latency": 3.649072600001091}

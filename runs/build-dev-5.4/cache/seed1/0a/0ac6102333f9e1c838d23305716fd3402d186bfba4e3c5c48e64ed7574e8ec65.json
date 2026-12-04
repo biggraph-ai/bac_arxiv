@@ -1,0 +1,1 @@
+{"text": "```python\ndef tokenize(text):\n    return [tok for tok in text.lower().split() if tok]\n```", "input_tokens": 310, "output_tokens": 96, "model": "gpt-5.4-2026-03-05", "latency": 2.0703889000000117}

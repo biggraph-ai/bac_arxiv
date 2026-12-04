@@ -1,0 +1,1 @@
+{"text": "```python\ndef apply_discount(total, pct):\n    \"\"\"\n    Return the total after subtracting a percentage discount.\n\n    `pct` is expressed as a whole percent (e.g., 20 means 20%).\n    \"\"\"\n    return total * (1 - (pct / 100))\n```", "input_tokens": 1247, "output_tokens": 118, "model": "gpt-5.2-2025-12-11", "latency": 2.115164699996967}

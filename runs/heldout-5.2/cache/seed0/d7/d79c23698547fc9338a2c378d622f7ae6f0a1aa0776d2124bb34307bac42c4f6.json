@@ -1,0 +1,1 @@
+{"text": "```python\nimport weight\n\n# Patch the incorrect conversion in weight.py (1 lb = 0.45359237 kg).\ndef lb_to_kg(lb):\n    return lb * 0.45359237\n\n\nweight.lb_to_kg = lb_to_kg\n\n\n# Patch zones.zone", "input_tokens": 704, "output_tokens": 644, "model": "gpt-5.2-2025-12-11", "latency": 10.467595800000709}

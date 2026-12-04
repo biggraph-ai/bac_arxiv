@@ -1,0 +1,1 @@
+{"text": "```python\ndef rect_area(w, h):\n    return w * h\n```", "input_tokens": 447, "output_tokens": 93, "model": "gpt-5.4-2026-03-05", "latency": 1.892422799999622}

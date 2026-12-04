@@ -1,0 +1,1 @@
+{"text": "```python\ndef tally(answers):\n    out = {}\n    for a in answers:\n        a = a.strip().lower()\n        out[a] = out.get(a, 0) + 1\n    return out\n```", "input_tokens": 520, "output_tokens": 99, "model": "gpt-5.4-2026-03-05", "latency": 1.4085274999997637}

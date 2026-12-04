@@ -1,0 +1,1 @@
+{"text": "```python\ndef mean_score(scores):\n    return sum(scores) / len(scores)\n```", "input_tokens": 341, "output_tokens": 36, "model": "gpt-5.4-2026-03-05", "latency": 0.8582855000022391}

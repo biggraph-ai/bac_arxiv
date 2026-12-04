@@ -1,0 +1,1 @@
+{"text": "EDIT pq.py\nEDIT retry.py\npq.py: Make pop() choose the tuple with the smallest priority, not the largest.\nretry.py: Change backoff(attempt) to return powers of two: 1 << attempt.", "input_tokens": 275, "output_tokens": 113, "model": "gpt-5.4-2026-03-05", "latency": 2.2206508000017493}

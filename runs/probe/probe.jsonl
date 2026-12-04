@@ -1,0 +1,14 @@
+{"task": "slugify", "file": "slug.py", "shape": "first", "prompt_chars": 281, "input_bound": 163, "ok": true, "input_tokens": 109, "output_tokens": 69, "text_chars": 199, "has_code": true}
+{"task": "slugify", "file": "slug.py", "shape": "repair", "prompt_chars": 979, "input_bound": 306, "ok": true, "input_tokens": 252, "output_tokens": 80, "text_chars": 122, "has_code": true}
+{"task": "config", "file": "parse.py", "shape": "first", "prompt_chars": 591, "input_bound": 254, "ok": true, "input_tokens": 200, "output_tokens": 360, "text_chars": 176, "has_code": true}
+{"task": "config", "file": "parse.py", "shape": "repair", "prompt_chars": 2387, "input_bound": 733, "ok": true, "input_tokens": 679, "output_tokens": 1121, "text_chars": 995, "has_code": true}
+{"task": "config", "file": "load.py", "shape": "first", "prompt_chars": 591, "input_bound": 254, "ok": true, "input_tokens": 200, "output_tokens": 261, "text_chars": 431, "has_code": true}
+{"task": "config", "file": "load.py", "shape": "repair", "prompt_chars": 2387, "input_bound": 733, "ok": true, "input_tokens": 679, "output_tokens": 187, "text_chars": 430, "has_code": true}
+{"task": "calc", "file": "lexer.py", "shape": "first", "prompt_chars": 561, "input_bound": 263, "ok": true, "input_tokens": 209, "output_tokens": 569, "text_chars": 1089, "has_code": true}
+{"task": "calc", "file": "lexer.py", "shape": "repair", "prompt_chars": 1834, "input_bound": 577, "ok": true, "input_tokens": 523, "output_tokens": 560, "text_chars": 857, "has_code": true}
+{"task": "calc", "file": "calc.py", "shape": "first", "prompt_chars": 561, "input_bound": 263, "ok": true, "input_tokens": 209, "output_tokens": 397, "text_chars": 1020, "has_code": true}
+{"task": "calc", "file": "calc.py", "shape": "repair", "prompt_chars": 1834, "input_bound": 577, "ok": true, "input_tokens": 523, "output_tokens": 337, "text_chars": 864, "has_code": true}
+{"task": "dates", "file": "dates.py", "shape": "first", "prompt_chars": 471, "input_bound": 235, "ok": true, "input_tokens": 181, "output_tokens": 320, "text_chars": 125, "has_code": true}
+{"task": "dates", "file": "dates.py", "shape": "repair", "prompt_chars": 1164, "input_bound": 392, "ok": true, "input_tokens": 338, "output_tokens": 186, "text_chars": 116, "has_code": true}
+{"task": "dates", "file": "report.py", "shape": "first", "prompt_chars": 471, "input_bound": 235, "ok": true, "input_tokens": 181, "output_tokens": 147, "text_chars": 136, "has_code": true}
+{"task": "dates", "file": "report.py", "shape": "repair", "prompt_chars": 1164, "input_bound": 392, "ok": true, "input_tokens": 338, "output_tokens": 121, "text_chars": 136, "has_code": true}

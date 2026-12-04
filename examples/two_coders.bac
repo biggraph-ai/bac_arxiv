@@ -1,0 +1,29 @@
+// Two coders, each owning one file; a build node reads both written files.
+// The build guard's diagnostics name the failing file, so only its coder is
+// repaired (repair-locus rule (iv), test 63).
+
+workflow two_coders {
+  retry 3;
+  repairs 3;
+
+  llm   coderA();
+  llm   coderB();
+  guard valA(coderA);
+  guard valB(coderB);
+  write wA(valA) to file "a.py" using overwrite reconstruct from_state;
+  write wB(valB) to file "b.py" using overwrite reconstruct from_state;
+  read  rA = file "a.py" after wA;
+  read  rB = file "b.py" after wB;
+  pure  build(rA, rB);
+  guard buildok(build) terminal diagnostics compiler;
+
+  scenario "build fails on a.py: only coderA is repaired" {
+    given file "a.py" = "origA";
+    given file "b.py" = "origB";
+    expect success true;
+    expect repairs 1;
+    expect runs coderA 2;
+    expect runs coderB 1;
+    expect calls 3;
+  }
+}

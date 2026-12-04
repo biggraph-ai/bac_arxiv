@@ -1,0 +1,18 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "reasoning_effort": "low",
+  "model_timeout": 300.0,
+  "cache_mode": "record",
+  "skill": 0.5,
+  "tasks": "",
+  "systems": "bac,b3m,b1,b2",
+  "seeds": 3,
+  "p": "0,0.15,0.3",
+  "budgets": "2,4,8",
+  "retry": 3,
+  "repairs": 3,
+  "max_output_tokens": 4000,
+  "test_timeout": 60.0,
+  "no_fork": false,
+  "out": "runs\\pilot-5.4-s3"
+}

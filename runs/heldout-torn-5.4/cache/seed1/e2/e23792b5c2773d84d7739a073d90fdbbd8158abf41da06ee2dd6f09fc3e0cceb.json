@@ -1,0 +1,1 @@
+{"text": "```python\ndef matmul(a, b):\n    n = len(a)\n    shared_dim = len(b)\n    p = len(b[0]) if b else 0\n    return [\n        [sum(a[i][t] * b[t][j] for t in range(shared_dim)) for j in range(p)]\n        for i in range(n)\n    ]\n```", "input_tokens": 331, "output_tokens": 129, "model": "gpt-5.4-2026-03-05", "latency": 2.2437385000012}

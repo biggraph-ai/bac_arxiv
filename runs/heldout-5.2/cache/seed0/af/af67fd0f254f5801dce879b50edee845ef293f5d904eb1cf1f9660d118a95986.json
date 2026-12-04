@@ -1,0 +1,1 @@
+{"text": "```python\nimport hashlib\n\n__all__ = [\"digest\"]\n\n\ndef digest(pw: str) -> str:\n    \"\"\"Return a SHA-256 hex digest of the given password string.\"\"\"\n    return hashlib.sha256(pw.encode()).hexdigest()\n```", "input_tokens": 906, "output_tokens": 232, "model": "gpt-5.2-2025-12-11", "latency": 4.0915571000005}

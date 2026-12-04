@@ -1,0 +1,1 @@
+{"text": "```python\ndef lb_to_kg(lb):\n    return lb * 0.45359237\n```", "input_tokens": 372, "output_tokens": 81, "model": "gpt-5.4-2026-03-05", "latency": 1.617622300000221}

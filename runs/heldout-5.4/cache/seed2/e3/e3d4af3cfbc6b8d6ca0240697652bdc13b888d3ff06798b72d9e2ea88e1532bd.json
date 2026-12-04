@@ -1,0 +1,1 @@
+{"text": "```python\ndef fine(days_late, rate=0.25):\n    return max(0, days_late) * rate\n```", "input_tokens": 414, "output_tokens": 103, "model": "gpt-5.4-2026-03-05", "latency": 2.187122700001055}

@@ -1,0 +1,1 @@
+{"text": "```python\ndef route_table(pairs):\n    return {path: handler for path, handler in pairs}\n```", "input_tokens": 869, "output_tokens": 1482, "model": "gpt-5.2-2025-12-11", "latency": 19.365591999998287}

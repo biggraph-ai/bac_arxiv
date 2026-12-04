@@ -1,0 +1,1 @@
+{"text": "```python\ndef initials(name):\n    parts = []\n    for token in name.strip().split():\n        parts.extend(p for p in token.split('-') if p)\n    return ''.join(p[0].upper() for p in parts if p)\n```", "input_tokens": 540, "output_tokens": 243, "model": "gpt-5.2-2025-12-11", "latency": 3.5804672999984177}

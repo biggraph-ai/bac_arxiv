@@ -1,0 +1,1 @@
+{"text": "```python\nclass Queue:\n    def __init__(self):\n        self.items = []\n\n    def push(self, prio, job):\n        self.items.append((prio, job))\n\n    def pop(self):\n        best = min(self.items)\n        self.items.remove(best)\n        return best[1]\n```", "input_tokens": 346, "output_tokens": 125, "model": "gpt-5.4-2026-03-05", "latency": 1.914471500000218}

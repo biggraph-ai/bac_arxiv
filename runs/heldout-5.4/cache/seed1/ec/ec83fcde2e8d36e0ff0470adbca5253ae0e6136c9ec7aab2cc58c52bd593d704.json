@@ -1,0 +1,1 @@
+{"text": "```python\ndef parse_reading(s):\n    return float(s.strip().rstrip('C'))\n```", "input_tokens": 427, "output_tokens": 174, "model": "gpt-5.4-2026-03-05", "latency": 3.302563299999747}

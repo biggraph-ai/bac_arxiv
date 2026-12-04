@@ -1,0 +1,1 @@
+{"text": "```python\ndef add_tax(amount, rate):\n    \"\"\"Return amount with tax applied.\n\n    Args:\n        amount (float): Pre-tax amount.\n        rate (float): Tax rate as a decimal (e.g., 0.10 for 10%).\n    \"\"\"\n    return amount * (1 + rate)\n```", "input_tokens": 1196, "output_tokens": 216, "model": "gpt-5.2-2025-12-11", "latency": 3.677625000000262}

@@ -1,0 +1,1 @@
+{"text": "```python\nimport datetime\n\ndef due_date(start):\n    return start + datetime.timedelta(days=14)\n```", "input_tokens": 284, "output_tokens": 83, "model": "gpt-5.2-2025-12-11", "latency": 1.8617245000023104}
