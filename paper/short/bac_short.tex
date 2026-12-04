@@ -1,0 +1,540 @@
+% BAC: A Budgeted Agent Compiler with Dependency-Aware Recovery -- arXiv preprint, APS/REVTeX layout.
+% The REVTeX look (revtex4-2, aps, prd, twocolumn, superscriptaddress) is reproduced with standard
+% packages, so this file compiles on any TeX installation.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[letterpaper,textwidth=7in,textheight=9.25in,top=0.85in,columnsep=0.3in,headsep=0.25in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelsep=period,justification=justified,singlelinecheck=false]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breaklinks,colorlinks,urlcolor=blue,citecolor=blue,linkcolor=magenta]{hyperref}
+
+% ---- REVTeX-style layout
+\captionsetup[figure]{name=FIG.}
+\captionsetup[table]{name=TABLE}
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection\,}
+\renewcommand{\p@subsubsection}{\thesection\,\thesubsection\,}
+\makeatother
+\titleformat{\section}{\centering\normalfont\small\bfseries}{\thesection.}{0.6em}{\MakeUppercase}
+\titleformat{\subsection}{\centering\normalfont\small\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\centering\normalfont\small\itshape}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 1ex minus .2ex}{1.4ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus 1ex minus .2ex}{1.1ex plus .2ex}
+\titlespacing*{\subsubsection}{0pt}{1.8ex plus 1ex minus .2ex}{0.8ex plus .2ex}
+\newcommand{\appendixheadings}{%
+  \titleformat{\section}{\centering\normalfont\small\bfseries}{Appendix \thesection:}{0.4em}{}%
+  \renewcommand{\thesection}{\Alph{section}}%
+  \renewcommand{\theequation}{\thesection\arabic{equation}}}
+\newenvironment{acknowledgments}{\section*{\centering\normalfont\small\bfseries ACKNOWLEDGMENTS}}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{1em}
+\renewcommand{\bibfont}{\small}
+\renewcommand{\bibsection}{\vspace{6pt}}
+\setlength{\bibsep}{0.5pt plus 1pt}
+
+\lstdefinelanguage{bac}{
+  morekeywords={workflow,budget,tokens,calls,latency,retry,repairs,read,file,after,llm,pure,guard,
+    terminal,diagnostics,write,to,using,reconstruct,from_state,by_call,compensate,scenario,given,
+    fault,on,expect,status,success,retries,runs,true,false},
+  sensitive=true, morecomment=[l]{//}, morestring=[b]"}
+\lstset{language=bac,basicstyle=\ttfamily\footnotesize,keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!60},stringstyle=\color{black!80},columns=fullflexible,
+  keepspaces=true,showstringspaces=false,frame=tb,framesep=3pt,xleftmargin=0pt,aboveskip=6pt,belowskip=4pt,
+  captionpos=b,numbers=none}
+
+\setlist{itemsep=2pt,topsep=3pt}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\TBD}[1][]{\textcolor{red!70!black}{\textbf{[TBD#1]}}}
+\newcommand{\cmax}{\hat{c}^{\max}}
+\newcommand{\cexp}{\hat{c}^{\mathrm{exp}}}
+\newcommand{\st}[1]{\textup{\textsc{#1}}}
+\newcommand{\Pure}{\textsf{Pure}}
+\newcommand{\Read}{\textsf{Read}}
+\newcommand{\Mutate}{\textsf{Mutate}}
+
+\raggedbottom
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\large\bfseries BAC: Declaring Agent Workflows Instead of Hand-Writing Their Recovery\par}
+\vspace{9pt}
+{\normalsize Nageswar Keetha\par}
+\vspace{4pt}
+{\small\itshape BigGraph AI\par}
+{\small \href{mailto:nkeetha@biggraph.ai}{nkeetha@biggraph.ai}\par}
+\vspace{11pt}
+\begin{minipage}{0.84\textwidth}
+\small\setlength{\parindent}{1em}\noindent
+Tool-using LLM agents mix stochastic generation with side effects such as file writes. Today each agent hand-writes its budget checks, retry loops, checkpoints and duplicate-write guards around facts it never states, such as which steps write which files. In BAC, a Budgeted Agent Compiler, the workflow is \emph{declared} in a small dataflow language whose keywords fix each node's effect class, write scope, gating guard and file versions. The compiler checks every well-formedness rule before anything runs, and the runtime derives the execution policy: admission control that never exceeds the token and tool-call budgets, recovery that re-executes only nodes whose dependency keys changed or whose results are missing or failed, and reconciliation so that no write to an exclusively owned file scope is re-dispatched while its effect is present. We prove these properties and check the runtime against executable reference models. On ten held-out repair tasks run once under a frozen protocol with GPT-5.4 and GPT-5.2, the results show a trade-off. The capped systems never exceeded a cap, while baselines without admission control did in about 70\% of runs at the tightest budget, where no capped system passed. BAC recorded no duplicate write, against 72--84 for every baseline without reconciliation. From matched failure states BAC spent 10--17\% fewer recovery tokens than checkpoint recovery, but recovered 17 of 30 states against 19 with GPT-5.2, so non-inferiority was not shown. When writes can be torn, BAC halts for review in about 11\% of runs and trails an admission-only baseline by 15--18 points at twice the reference budget.
+\end{minipage}
+\end{center}
+\vspace{16pt}
+}]
+\thispagestyle{empty}
+
+\section{Introduction}
+\label{sec:intro}
+
+Tool-using LLM agents now edit repositories, run builds and change databases, and three failure modes recur~\cite{liu2026graph}. Without a cost model, one ambiguous sub-goal can exhaust the budget before the final build-and-test step runs. After a tool failure, a local retry reuses stale context while a full restart discards valid work. And without a record of which writes already happened, partial re-execution can write, commit or deploy twice.
+
+The usual remedy is code written by hand around each agent: a token counter here, a retry loop there, a checkpoint before the risky step, an idempotency key on one tool. That code is entangled with the agent's logic and rewritten for every agent, and whether it is right depends on facts it never states, such as which steps write which files and which results may be reused. Our own baselines show the gap. On our held-out tasks with GPT-5.4, a ReAct loop with a hand-coded retry policy crossed its budget in 71\% of runs at the tightest budget. Adding a correct admission check fixes the budget, as one baseline shows, but that loop still sent 72 duplicate writes under faults, because nothing told it which writes had already landed.
+
+BAC replaces that synthesis with a declaration. The agent author states \emph{what} the workflow is: which nodes read, which call a model, which write which file, which guard approves each write and which check is final. BAC derives \emph{how} to execute it under budgets and faults. Build systems made the same move: a makefile declares dependencies, and incremental rebuilds follow~\cite{mokhov2018build}. The new difficulty is that LLM nodes are stochastic and writes change the outside world, so memoization alone is unsafe; the declaration has to carry the facts that make reuse and re-execution safe.
+
+That is where the language earns its place: each guarantee needs one declared fact, and the compiler refuses a workflow that lacks it (Table~\ref{tab:dsl}). In our repair agent the whole execution policy is a generated workflow of 20 lines for a four-module task; the agent code supplies only prompts and parsers.
+
+The claim under test is narrow. Admission control, receipts and early cutoff are not individually new; we ask whether a compiled workflow can give hard budgets and write safety together, and whether dependency-aware recovery then keeps more useful work than checkpoint recovery under the same budget and the same write rules. The held-out answer has two sides. Declaring effects and dependencies made recovery cheaper and writes safe to reason about; but keeping earlier outputs can give up chances to recover that a fresh replay would take, and refusing ambiguous writes gives up completion. Our contributions are:
+\begin{itemize}
+  \item A dataflow language and typed IR for agents (effect classes, content-addressed artifacts, cost bounds, disjoint owned write scopes, version-bound reads) with an LALR(1) front end that checks every well-formedness rule.
+  \item Execution derived from the IR (budget admission with a verification reserve, key-checked recovery, per-scope write reconciliation) with proofs, executable reference models and a runtime that agrees with them on 2{,}000 random fault schedules.
+  \item A new multi-module repair suite and a held-out evaluation under a frozen protocol with GPT-5.4 and GPT-5.2, including torn writes.
+\end{itemize}
+
+\section{Related work}
+\label{sec:related}
+
+\emph{Side effects.} Atomix~\cite{mohammadi2026atomix} settles tool-call effects transactionally, with effect classes, compensation in reverse dependency order and idempotency keys, but has no budgets and no hash-keyed re-execution. SagaLLM~\cite{chang2025sagallm} and Janus~\cite{arslan2026janus} bring sagas~\cite{garciamolina1987sagas} with declared effect classes to agent planning. Where a compensation fails, Atomix reports unresolved residue and BAC halts. Ref.~\cite{li2026exactlyonce} shows that read-back recovery is exactly-once only with no request in flight; BAC's reconciliation is such a rule, hence assumption A5, and we adopt that paper's duplicate definition. Verified Tool Calls~\cite{mansoor2026verified} and RetryBench~\cite{liu2026retrybench} study verify-before-retry and retry decisions.
+
+\emph{Budgets.} Agent Contracts~\cite{ye2026contracts} and Token Budgets~\cite{khan2026tokenbudgets} refuse over-budget calls before they run. MCPP~\cite{wang2026mcpp} maximizes the probability of meeting budget and deadline on DAG workflows without side effects, and could plan on top of BAC; TokenCast~\cite{ouyang2026tokencast} forecasts token use and could supply BAC's expected costs; FrugalGPT~\cite{chen2024frugalgpt} lowers expected cost without a hard cap.
+
+\emph{Languages for LM programs.} DSPy~\cite{khattab2024dspy} compiles declarative pipelines by optimizing prompts; LLMCompiler~\cite{kim2024llmcompiler} plans parallel function calls as a DAG; SGLang~\cite{zheng2024sglang} and LMQL~\cite{beurerkellner2023lmql} structure generation; Outlines~\cite{willard2023outlines} and SynCode~\cite{ugare2025syncode} enforce grammars at the token level; Sherlock~\cite{ro2025sherlock} places verifiers by fault injection. These optimize what a model produces; BAC fixes how a workflow is executed and recovered. The front end follows Panini~\cite{keetha2026panini}, which describes control flow; BAC describes dataflow. Early cutoff follows build-systems theory~\cite{mokhov2018build}, and change propagation follows self-adjusting computation~\cite{acar2005self,hammer2014adapton}.
+
+\section{The language and its IR}
+\label{sec:ir}
+
+\paragraph{Declarations.} A \texttt{.bac} file declares workflows (Listing~\ref{lst:fixfoo}). The keyword that opens a declaration fixes the node's effect class: \texttt{read} declares a \Read{} node, \texttt{llm} and \texttt{pure} declare \Pure{} nodes, \texttt{guard} a deterministic guard, and \texttt{write} a \Mutate{} node. A \texttt{write} takes exactly one input, its gating guard, names its scope and a tool whose post-state is predictable, and may declare how its output is reconstructed from state. \texttt{after w} is a state edge that binds a read to \texttt{w}'s post-write version. \texttt{terminal} marks the final check, and \texttt{diagnostics} names the parser that turns its failure into file names. \texttt{budget}, \texttt{retry} and \texttt{repairs} set the budget $\beta = (B_{\mathrm{tok}}, B_{\mathrm{call}}, B_{\mathrm{lat}})$, the per-node retry cap $k_{\mathrm{retry}}$ and the repair-round limit $R_{\max}$. Node bodies are host functions bound by name. A \texttt{scenario} block states a fault and the expected outcome, and doubles as a differential test (Section~\ref{sec:impl}). Table~\ref{tab:dsl} lists what each construct gives the runtime.
+
+\begin{figure}[tb]
+\begin{lstlisting}[caption={A read--patch--write--verify workflow with one scenario.},label={lst:fixfoo}]
+workflow fix_foo {
+  budget tokens 200000, calls 40, latency 900s;
+  retry 3;  repairs 3;
+  read  r0 = file "foo.py";       // pre-write
+  llm   patch(r0);
+  guard validate(patch);          // gate (W2)
+  write w(validate) to file "foo.py"
+        using overwrite reconstruct from_state;
+  read  r1 = file "foo.py" after w;   // (W6)
+  guard verify(r1) terminal diagnostics pytest;
+
+  scenario "write lands, ack lost" {
+    given file "foo.py" = "orig";
+    fault timeout_after on w;
+    expect success true;  expect calls 1;
+    expect runs patch 1;
+  }
+}
+\end{lstlisting}
+\end{figure}
+
+\begin{table*}[tbp]
+\centering\small
+\caption{What each declaration gives the runtime, and what an agent without it has to write by hand.}
+\label{tab:dsl}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Declaration & IR fact & What BAC derives & Hand-written equivalent \\
+\midrule
+\texttt{read} / \texttt{llm} / \texttt{guard} / \texttt{write} & Effect class & Reuse by key for \Pure{} and \Read{}; reconciliation for \Mutate{} & Per-step choice of memoize, retry or skip \\
+\texttt{write w(g) to file F} & Exclusively owned scope (W5); gate bound to the payload hash (W2) & Scope log; dispatch only on a verified state without the effect; no unapproved write & Idempotency keys and validation before each tool call \\
+\texttt{after w} & Read bound to a file version (W6) & Pinned read-only views; a stale read is impossible & Cache invalidation after writes \\
+\texttt{terminal}, \texttt{diagnostics} & Terminal guard; repair locus & Selective repair of the coders whose files fail & Deciding by hand which step to redo \\
+\texttt{budget}, \texttt{retry}, \texttt{repairs} & $\beta$, $k_{\mathrm{retry}}$, $R_{\max}$ & Admission with a verification reserve; per-key retry caps; a round bound & Counters and checks around every call \\
+\texttt{reconstruct from\_state} & Output reconstruction & A write whose acknowledgment is lost is completed, not re-sent & Ad hoc recovery after timeouts \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{The IR.} The compiler lowers a workflow to a typed dataflow graph $G = (V, E, \kappa, \varepsilon, \tau, \hat{c}, \phi)$: node kind $\kappa(v) \in \{\textsf{LLM}, \textsf{Tool}, \textsf{Guard}\}$; effect class $\varepsilon(v) \in \{\Pure, \Read, \Mutate\}$, where LLM and Guard nodes are \Pure{} (free of side effects, not deterministic); edge schemas $\tau$; cost bounds $\hat{c}_v = (\cexp_v, \cmax_v)$, expected and enforced worst case; and a deterministic post-condition $\phi_v$. Below, $\sigma$ denotes the workspace state, $\sigma|_S$ its restriction to a scope $S$, and $H$ a content hash; $E$, $\kappa$ and $\tau$ keep the meanings above. Every output is stored once under its hash, and a node's input key is the tuple of its input hashes. A node's \emph{record} is ok or failed (a timeout, tool error or missing output); a guard's false verdict is an ok record. A node is \emph{available} in a round only if every dependency is available in that round and its record is ok under its current key: a stored artifact can survive a failed round, but its availability cannot survive a failed dependency.
+
+\paragraph{Well-formedness.} The compiler rejects a graph unless:
+\begin{enumerate}[label=\textbf{W\arabic*.},leftmargin=*]
+  \item Each instance is acyclic; a repair builds the next instance $G_{r+1}$ with the error as a frozen input, at most $R_{\max}$ times.
+  \item Every \Mutate{} node has one gating guard whose approval is bound to the exact payload hash and scope.
+  \item Every \Mutate{} node declares a scope $S_v$.
+  \item Every terminal node is a guard; a pre-write read reaches it only through some writer's input cone, and every write is observed by a post-write read in some terminal guard's cone. A proxy guard's pass counts only with the official oracle (Section~\ref{sec:protocol}).
+  \item Each scope is owned by exactly one \Mutate{} node, and the scopes of distinct writers are disjoint: the compiler rejects two writers whose scopes share a file, and the runtime halts a write to an owned scope by any other node. Operations on a scope hold its lock.
+  \item Each \Read{} of an owned scope is bound to one version: before the writer, the pre-write snapshot; after it through a state edge, the post-write state. Unowned files are pinned to a task-start snapshot, and every read runs on a discarded copy-on-write overlay of its view.
+\end{enumerate}
+Each violation is a diagnostic with a source position and, where it helps, a witness such as the cycle that breaks W1 or the two writers of one file (W5). The grammar is checked by GNU Bison to be LALR(1) with no conflicts (117 states), and a dependency-free recursive-descent parser implements the same productions. Each compiled workflow also lists the obligations only the runtime can discharge (external-writer detection, overhead bounds and budget admission), so a static check is never presented as a runtime guarantee.
+
+\paragraph{Scope logs.} For each owned scope $S$, BAC keeps a durable, append-only journal $L_S$ whose entries hold the key $k = (\mathrm{id}(v), H(\mathrm{In}_v))$, the pre-state hash, the predicted or observed post-state hash, a status (pending, applied, dropped or compensated) and the output. Entries change status but are never deleted: pending becomes applied (an acknowledgment whose observed post-state matches the prediction, or reconciliation to the predicted post-state) or dropped (the scope still holds the pre-state), and applied becomes compensated (A7). The \emph{live view} of $L_S$ is its pending and applied entries; dropped and compensated entries stay in the journal for audit. At every reconciliation point the live view is empty and $H(\sigma|_S)$ is the scope's initial hash, or it holds one applied entry whose post-state equals $H(\sigma|_S)$.
+
+\paragraph{Assumptions.} \textbf{A1}: a \Mutate{} tool's effect on its scope is a deterministic function of its inputs and the pre-state, with a predictable post-state hash (true for file writes and \texttt{git apply}, not for \texttt{git commit}, which the compiler rejects). \textbf{A2}: a write changes nothing outside its scope. \textbf{A3}: every node's worst-case cost is enforced (output cap, timeout, one call per tool node, one reservation per write), and all consumption is charged to one ledger. \textbf{A4}: no external writer changes an owned scope; BAC detects violations by hash and halts. \textbf{A5}: failures are reported, a timed-out call is terminated before BAC reads its scope, and the runtime's record store does not crash. \textbf{A6}: scheduler, watchdog and cancellation overheads are bounded by $\omega_d$, $\omega_w$ and $q$; only the deadline guarantee uses them. \textbf{A7} (verified compensation): the runtime can restore an applied entry's recorded pre-state. Compensation succeeds only if the scope equals the entry's post-state before and its pre-state after; then the entry becomes compensated. On any failure or mismatch the entry stays live, its intent preserved, and the run halts with \st{RequiresReview} before any other write. Its call is part of the write's reservation. Runtime write tools act on file scopes, where restoration writes back the content-addressed pre-state snapshot; other scopes would need a declared compensator, which the compiler does not yet check, so the write guarantee is stated for file scopes.
+
+\section{Execution derived from the graph}
+\label{sec:exec}
+
+\subsection{Budget admission}
+\label{sec:budget}
+
+All costs go to one ledger. Admission for tokens and tool calls works on two-component vectors (tokens, calls), with addition and $\le$ taken componentwise, against the additive part of the budget, $\beta_{\mathrm{add}} = (B_{\mathrm{tok}}, B_{\mathrm{call}})$. Let $U_t$ be the vector used so far, $I_t$ the in-flight nodes, $\cmax_w$ a node's worst-case vector (for a write, its whole reservation: the most calls any single path through Algorithm~\ref{alg:mutate} can make, which is two, since a path makes at most one compensation followed by either one dispatch or one reconstruction call), and $c_{\mathrm{term}}$ the worst-case vector of terminal verification $V_{\mathrm{term}}$ and the finalizer, including classification of every pending write. A ready node $v$ is dispatched only if
+\begin{equation}
+\label{eq:admit}
+U_t + \sum_{w \in I_t} \cmax_w + \cmax_v + c_{\mathrm{term}} \le \beta_{\mathrm{add}}.
+\end{equation}
+For an LLM node, $\cmax$ is the prompt's exact token count from the model's tokenizer plus an output cap, lowered to fit the remaining budget but never below an \emph{output floor} (the smallest call worth making) and never above an \emph{output ceiling}, a multiple of the floor, so one runaway reply cannot spend the whole budget. Latency is not part of~\eqref{eq:admit}; it is admitted by a separate deadline rule: with budget $B_{\mathrm{lat}}$, a node starts only if its latency bound, plus overheads, ends before the time left for watchdog, quiescence and terminal verification.
+
+\setcounter{proposition}{0}\renewcommand{\theproposition}{1\alph{proposition}}
+\begin{proposition}[Additive cap safety]
+\label{prop:cap}
+Under A3, for every run, $U_T \le \beta_{\mathrm{add}}$ componentwise.
+\end{proposition}
+\begin{proposition}[Deadline safety, conditional]
+\label{prop:deadline}
+Under A3 and A6, every run ends by $B_{\mathrm{lat}}$.
+\end{proposition}
+\begin{proposition}[No budget-initiated cancellation of writes]
+\label{prop:cancel}
+BAC never cancels an admitted \Mutate{} node for budget reasons.
+\end{proposition}
+\renewcommand{\theproposition}{\arabic{proposition}}\setcounter{proposition}{1}
+A run ends when finalization and terminal verification complete; building the scored patch and running the oracle are external scoring, outside the budget. Every stop (pass, repair limit, budget stop, review halt) goes once through a reserved \emph{finalizer}, which waits for admitted writes, checks every owned scope and unowned tracked file, and classifies every pending intent. Only a \st{Pass} that leaves every scope settled can count as success, and only with the official oracle on the scored patch.
+
+\subsection{Recovery: recheck, then execute}
+\label{sec:recheck}
+
+A \Pure{} or \Read{} node's \emph{dependency key} is its input hashes plus the hashes of the file versions it is bound to. When a round fails, BAC proceeds as follows.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Classify pending intents} in every scope log from the intent and the observed hash alone: applied, dropped or halt. This needs no graph inputs, so a failed repair cannot block it.
+  \item \textbf{Diagnose.} Timeouts, transient errors and malformed output are retryable in place, up to $k_{\mathrm{retry}}$ times per node and key; a further failure escalates to repair. False verdicts, rejections and errors that say the payload is wrong go to LLM repair, with a structured error $\delta_t$ whose file names come from the guard's diagnostic parser (for pytest: the owned files in failing tracebacks and the owned modules the failing tests import).
+  \item \textbf{Build the next instance.} A fixed rule maps each cause to a \emph{repair locus}: the nearest LLM ancestors of the writers that own the named files. Each $u$ in the union $\Lambda$ of loci is replaced by $u'$, which also takes $\delta_t$; every other node keeps its identity and record. A cause with an empty locus stops the run as \st{Unrepairable}.
+  \item \textbf{Key-check every node whose dependencies are available.} On a match with an ok record the node is reused and its successors are untouched; otherwise it executes on its pinned view, and only a changed output hash makes its successors candidates (\emph{early cutoff}). A node with an unavailable dependency stays unavailable.
+  \item \textbf{Reconcile writes} (Section~\ref{sec:reconcile}) and evaluate terminal guards on verdicts available in this round only.
+\end{enumerate}
+A run takes at most $(R_{\max} + 1)(1 + (k_{\mathrm{retry}} + 1)|V|)$ rounds. Algorithm~\ref{alg:recover} in Appendix~\ref{app:alg} gives the procedure.
+
+\subsection{Writes: per-scope reconciliation}
+\label{sec:reconcile}
+
+Before a \Mutate{} node $v$ with key $k$ runs on its scope $S$, BAC takes the scope lock and (Algorithm~\ref{alg:mutate}):
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Reconciles.} A pending top entry is marked applied if the scope equals its predicted post-state, dropped if it equals the pre-state, and otherwise the run halts with \st{RequiresReview} (a partial write). A settled scope that does not match its log is an external modification and halts.
+  \item \textbf{Checks approval} for exactly this payload hash and scope; otherwise the write is rejected and nothing changes.
+  \item \textbf{Reserves the whole write} before changing state: the most calls its path can need, from zero (elision) to two (compensation, then dispatch or reconstruction); if it does not fit, the run stops with the workspace unchanged.
+  \item \textbf{Elides or compensates.} If the applied top entry has key $k$, the effect is present: its output is reused or reconstructed. If it has another key, it is compensated under A7, and reconciliation starts again.
+  \item \textbf{Dispatches} on the state just verified. If the predicted post-state equals that state (an \emph{identity write}), the effect is present and no call is made. Otherwise a pending entry is appended and the tool is called; the entry becomes applied only on an acknowledgment whose observed post-state matches the prediction.
+\end{enumerate}
+The reservation is a conservative bound fixed before reconciliation, so an identity write discovered afterwards can be refused when fewer calls remain than reserved. This never breaks cap safety but can stop a run that could have finished; pricing the identity path first is deferred until after the held-out run, whose frozen protocol fixes the current rule.
+
+\begin{algorithm}[tb]
+\caption{Writes: reconcile, then dispatch}
+\label{alg:mutate}
+\footnotesize
+\begin{algorithmic}[1]
+\Procedure{RunMutate}{$w, \alpha$}
+  \State $L \gets w.\mathit{log}$;\; $k \gets (\mathrm{id}(w), H(\mathrm{In}_w))$;\; lock $L$;\; $L.\textsc{Reconcile}()$
+  \If{$\alpha$ does not approve $H(\mathrm{In}_w \setminus \{\alpha\}), S_w$}
+    \State \textbf{raise} \st{Rejected}
+  \EndIf
+  \State $n \gets$ calls needed by $L.\textsc{Top}()$ (0--2)
+  \If{\textbf{not} \textsc{Reserve}$(n)$} \textbf{raise} \st{BudgetStop} \EndIf
+  \Loop
+    \State $L.\textsc{Reconcile}()$;\; $e \gets L.\textsc{Top}()$
+    \If{$e \ne \bot$ \textbf{and} $e.\mathit{key} = k$}
+      \If{$e.\mathit{out} \ne \bot$} \Return $e.\mathit{out}$ \EndIf
+      \If{$w$ reconstructs}
+        \State \Return $w.\textsc{Reconstruct}(\sigma|_{S_w})$
+      \EndIf
+      \State \textbf{halt} \st{RequiresReview}
+    \ElsIf{$e \ne \bot$} $L.\textsc{CompensateTop}()$ \Comment{A7}
+    \Else\; \textbf{break}
+    \EndIf
+  \EndLoop
+  \If{$w.\textsc{PredictPost}(\sigma|_{S_w}) = \sigma|_{S_w}$} \Comment{identity}
+    \If{\textbf{not} $w$ reconstructs} \textbf{halt} \st{RequiresReview} \EndIf
+    \State $L.\textsc{AppendApplied}(k)$
+    \State \Return $w.\textsc{Reconstruct}(\sigma|_{S_w})$
+  \EndIf
+  \State $e \gets L.\textsc{AppendPending}(k, \mathrm{pre}, \mathrm{post}_{\mathrm{pred}})$
+  \State $\mathit{res} \gets w.\textsc{Call}()$ \Comment{error: $e$ stays pending}
+  \If{\textbf{not} $\mathit{res}.\mathit{ok}$} \textbf{raise} \textsc{ToolFailed} \EndIf
+  \If{$H(\sigma|_{S_w}) \ne e.\mathrm{post}_{\mathrm{pred}}$} \textbf{halt} \st{RequiresReview} \EndIf
+  \State $L.\textsc{MarkApplied}(e, \mathit{res}.\mathit{out})$;\; \Return $\mathit{res}.\mathit{out}$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Guarantees}
+
+\begin{proposition}[No duplicate application on exclusive file scopes]
+\label{prop:dup}
+For file scopes, under A1, A2, A4, A5, A7 and W5: (a) BAC dispatches $(v, k)$ only when its effect is absent from $S_v$, on the state verified immediately before; (b) without compensation, each $(v, k)$ is applied at most once per run; (c) every pending intent is classified at the start of every round or by the finalizer, and every state the log cannot explain ends in \st{RequiresReview}.
+\end{proposition}
+
+\begin{proposition}[Recheck soundness and minimality]
+\label{prop:min}
+For \Pure{} and \Read{} nodes: (a) a stored output is used in a round only if every dependency is available in that round, the record is ok and its full key over the pinned view matches; (b) such a node executes only if that key differs; (c) terminal evaluation consumes only verdicts available in the current round.
+\end{proposition}
+Proofs are in Appendix~\ref{app:proofs}. Proposition~\ref{prop:dup} covers exclusively owned scopes only; it does not cover crashes of the record store or semantic duplicates, where two different nodes perform the same action. Safety is bought with review halts, which H3 measures.
+
+\section{Implementation and validation}
+\label{sec:impl}
+
+\paragraph{Reference models and differential testing.} Two Python models (about 700 and 1{,}600 lines) implement the write path and the recovery engine. After every round two oracles run: one recomputes the key of every available node, and one checks that each \Read{} observed exactly the bytes its key names. 84 regression tests pass, 26 of which reproduce defects found in reviews of earlier drafts (the list is in the repository), with 20{,}000 random write traces (no duplicate) and 2{,}000 random retry traces (all within the round bound). The runtime (about 1{,}200 lines) executes compiled workflows on real directories with content-addressed snapshots, copy-on-write read views, multi-file scope logs and a ledger for tokens, calls and a deadline. A scenario block runs on both engines, which must agree on status, call counts, repairs, retries and per-node executions. They agree on 2{,}000 random fault schedules; reaching agreement found three bugs, and a planted off-by-one in the retry cap was caught by the first random case.
+
+\paragraph{Agents and harness.} The repair agent compiles each task to the workflow of Section~\ref{sec:intro}: a read of the candidate files, a planning node that names the files to change, one coder, syntax gate and writer per file, and a test-running read whose diagnostics drive the repair locus. A coder whose file the plan skips makes no model call; its write is an identity write and costs nothing.
+
+\paragraph{What development changed.} Development runs on the six development tasks fixed the harness before the protocol was frozen: exact token counts and a calibrated output floor, charging baselines for reading sources, fault draws seeded by task, equal charging of injected LLM faults, an injected shared failure for forks, and two tasks whose visible tests missed a function. Torn writes then dominated BAC's pass rate under faults, which led to the separate torn-write condition. The development runs (GPT-5.4, 1{,}080 runs) gave the same picture as Section~\ref{sec:results}: no cap crossed by the capped systems, no duplicate write by BAC against 57--58 for the baselines, and 6.5\% fewer recovery tokens on 18 forked states at equal pass rate. CI runs all 198 tests on Linux and Windows.
+
+\section{Evaluation setup}
+\label{sec:protocol}
+
+\paragraph{Benchmarks.} \textbf{BAC-Build-local} (new) has sixteen four-module Python packages with two seeded bugs each, visible tests per module and hidden tests for the oracle (Appendix~\ref{app:bench}); in some, a helper's bug surfaces only in its caller's tests. Six are for development and ten are held out under the frozen protocol. \textbf{BAC-Build-mini} has eight small tasks used to develop the harness. A run succeeds only if its finalized status is \st{Pass} and the hidden tests pass on its \emph{scored patch}, the \texttt{git diff --binary} of every owned scope's recorded snapshot against the base, checked to reproduce those snapshots (else \st{PatchMismatch}). \textbf{Models}: \texttt{gpt-5.4-2026-03-05} and \texttt{gpt-5.2-2025-12-11}, low reasoning effort, at most 4{,}000 output tokens per call.
+
+\paragraph{Systems.} Table~\ref{tab:systems} lists the systems. The recovery claim rests on BAC versus B3m alone. Both arms fork from the same recorded failure state, and the repair is frozen: sample indices are restored at the fork, forks run without a token cap, and a request both arms make is served by one cache entry and charged to both. The shared failure is injected at the fork, with no faults after it: one buggy module's first coder output, chosen by seed, is its original source. B1a adds only BAC's admission rule to B1, so BAC minus B1a measures what reconciliation, the finalizer's reserve and selective repair cost at an enforced cap. B1 and B2 are hard-stopped after crossing a cap, as in production.
+
+\begin{table}[tb]
+\centering\footnotesize
+\caption{Systems compared.}
+\label{tab:systems}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{3.95cm}>{\raggedright\arraybackslash}p{2.15cm}@{}}
+\toprule
+System & Description & Role \\
+\midrule
+BAC & Full system & Main result \\
+B3m Matched checkpoint & Same engine, graph, planner, admission, reserve, scope logs, diagnosis and repair locus as BAC; on a repair round restores the latest checkpoint before the locus and re-executes every node after it & Causal comparison: differs only in recovery \\
+B1a ReAct + admission & B1 with BAC's admission rule only; no reconciliation, no selective repair & Cost of BAC's guarantees at a cap \\
+B1 ReAct & Plan, edit the planned and failing files, test; local retry $k=3$ & Deployment reference \\
+B2 Static DAG + restart & Fixed graph, restart from the root with the latest error report & Deployment reference \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Budgets and faults.} Budgets are $1\times$, $2\times$, $4\times$ and $8\times$ B1's median unconstrained usage per task, for tokens and tool calls. The output floor is 1.25 times the largest calibration output plus 32 tokens, and the ceiling twice the floor; $R_{\max} = k_{\mathrm{retry}} = 3$. Faults are injected at a total rate $p \in \{0, 0.15, 0.30\}$ per call, split equally across the types that apply (Table~\ref{tab:faults}), seeded by task and seed. Torn writes, on which BAC halts by design, are drawn only in a separate torn-write condition.
+
+\begin{table}[tb]
+\centering\footnotesize
+\caption{Injected faults.}
+\label{tab:faults}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{2.05cm}@{}}
+\toprule
+Fault & Injected at & Rate \\
+\midrule
+Timeout before the effect & Any call & share of $p$ \\
+Timeout after full application & \Mutate{} calls & share of $p$ \\
+Malformed output & LLM nodes, test runs & share of $p$ \\
+Transient error & Test runs & share of $p$ \\
+Partial application (torn) & \Mutate{} calls & torn condition only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Metrics.} Pass rate, budget violations, review halts, recovery tokens and executions after the fork, and duplicate writes (a write sent again while its previous effect is present~\cite{li2026exactlyonce}). Intervals are 95\% bootstrap intervals over tasks (4{,}000 resamples); differences are paired on task, seed, fault rate and budget, or on task and seed for forks. Three seeds per configuration.
+
+\section{Results}
+\label{sec:results}
+
+\paragraph{Protocol.} The hypotheses and analysis were frozen on 3 December 2026 (docs/PROTOCOL.md, released with the artifact), after the development runs and before the held-out run. The ten held-out tasks were then run once with each model: 1{,}800 grid runs per model (10 tasks, 3 seeds, 3 fault rates, 4 budgets, 5 systems), one forked pair per task and seed, and a torn-write condition of 1{,}200 runs per model ($p \in \{0.15, 0.30\}$). Every run passed the integrity checks: no duplicate write by BAC or B3m, no cap crossed by BAC, B3m or B1a, no patch mismatch and no harness error.
+\textbf{H1}: BAC, B3m and B1a never exceed a cap.
+\textbf{H2}: on forked failure states, the mean paired recovery-token difference (BAC minus B3m) has a 95\% upper bound below 0, \emph{and} BAC's pass rate is non-inferior, with a lower bound above $-2$ points.
+\textbf{H3}: the upper bound of BAC's review-halt rate minus B3m's is below 2 points, in the main grid and the torn-write condition.
+\textbf{H4}: under faults, BAC records no duplicate write and every baseline without reconciliation records at least one. Table~\ref{tab:hyp} summarizes the outcome. Where every pair agrees, a percentile bootstrap over pairs returns $[0, 0]$ by construction, because it cannot resample a discordance that was never observed. The frozen rule then passes mechanically, so we label such cells ``no discordant pair; bootstrap uninformative'' rather than ``met'', and do not read them as evidence that the true gap on new tasks lies within the margin; establishing that would need more independent tasks and an analysis that can bound a gap with no observed discordance. This applies to GPT-5.4's recovery pass rate (29 of 29 pairs passed in both arms) and to H3, where BAC and B3m had the same status and outcome in every one of the 600 paired grid cells per model (360 main, 240 torn-write).
+
+\begin{table}[tb]
+\centering\footnotesize
+\caption{Held-out outcome of the frozen hypotheses.}
+\label{tab:hyp}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.35cm}@{}}
+\toprule
+Hypothesis & GPT-5.4 & GPT-5.2 \\
+\midrule
+H1 budget & Holds (0 of 1{,}800) & Holds (0 of 1{,}800) \\
+H2 recovery tokens & Holds & Holds \\
+H2 pass non-inferiority & No discordant pair; bootstrap uninformative & \textbf{Not shown} \\
+H3 review halts & No discordant pair; bootstrap uninformative & No discordant pair; bootstrap uninformative \\
+H4 duplicates & Holds & Holds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[tbp]
+\centering\small
+\caption{Held-out main grid, BAC-Build-local (10 tasks): pass rate (\%) by budget with 95\% CI over tasks at $2\times$, all fault rates pooled (90 runs per cell), and safety over all 360 runs per system. B3m is identical to BAC in every cell.}
+\label{tab:main}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & System & $1\times$ & $2\times$ & $4\times$ & $8\times$ & Over cap & Dup.\ writes \\
+\midrule
+GPT-5.4 & BAC, B3m & 0.0 & 81.1 {\scriptsize[66.7, 92.2]} & 92.2 & 94.4 & 0\% & 0 \\
+ & B1a & 0.0 & 86.7 {\scriptsize[73.3, 96.7]} & 96.7 & 96.7 & 0\% & 72 \\
+ & B1 & 28.9 & 92.2 {\scriptsize[84.4, 97.8]} & 94.4 & 94.4 & 18.6\% & 76 \\
+ & B2 & 28.9 & 92.2 {\scriptsize[84.4, 97.8]} & 96.7 & 96.7 & 18.9\% & 84 \\
+\midrule
+GPT-5.2 & BAC, B3m & 0.0 & 84.4 {\scriptsize[73.3, 93.3]} & 95.6 & 95.6 & 0\% & 0 \\
+ & B1a & 0.0 & 92.2 {\scriptsize[86.7, 97.8]} & 96.7 & 96.7 & 0\% & 72 \\
+ & B1 & 31.1 & 95.6 {\scriptsize[90.0, 100]} & 97.8 & 97.8 & 18.1\% & 76 \\
+ & B2 & 31.1 & 95.6 {\scriptsize[90.0, 100]} & 100 & 100 & 18.3\% & 84 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_heldout.pdf}
+\caption{Held-out main grid. (a, b) Pass rate against budget; B3m coincides with BAC. (c) Share of runs that exceeded a cap: only the baselines without admission control do, about 70\% of them at $1\times$; B1 and B2 differ by at most 1.1 points.}
+\label{fig:budget}
+\end{figure*}
+
+\paragraph{H1: budgets.} BAC, B3m and B1a exceeded no cap in 1{,}080 main-grid runs per model and 720 torn-write runs per model. B1 and B2 exceeded one in 71\% (GPT-5.4) and 69\% (GPT-5.2) of their runs at $1\times$, and 3--4\% at $2\times$. Admission enforces the cap but does not make a tight budget usable: at $1\times$, B1's median usage, no system that respects the cap passes, because a sound reservation rarely fits, and B1 and B2 reach 29--31\% only by crossing the cap in the other runs. At an enforced cap BAC trails B1a by $-5.6$ points at $2\times$ with GPT-5.4 (CI $[-14.4, 2.2]$) and $-7.8$ with GPT-5.2 ($[-16.7, 1.1]$), and by $-1.1$ to $-4.4$ at $4\times$ and $8\times$; every interval includes 0. Nearly all of BAC's failures are budget stops (118 and 102, against 102 and 96 for B1a).
+
+\paragraph{H2: matched recovery.} Table~\ref{tab:recovery}. Forks run without a token cap (Section~\ref{sec:protocol}), so H2 measures recovery cost and success under that protocol, not success under a shared finite cap. With GPT-5.4 both arms recovered all 29 forked failure states. The mean recovery-token difference is $-497$ (CI $[-906, -171]$), but most pairs tied: BAC was cheaper in 6, equal in 22 and dearer in 1. It ran 3.3 fewer nodes per pair (CI $[-4.1, -2.6]$), and spent 10\% fewer recovery tokens in total. The thirtieth pair is missing for a reason in the task, not the harness: in \emph{router}, seed 0 injected the error into \texttt{match.py}, but the model's fix of \texttt{normalize()} also stripped the trailing slash, which removes \texttt{match.py}'s bug, so the first attempt passed and there was no failure state to fork.
+With GPT-5.2, which needs more repair rounds, the token saving is larger: $-2{,}906$ per pair (CI $[-4{,}748, -1{,}114]$; median $-2{,}593$), cheaper in 21 of 30 pairs, 8.4 fewer node executions per pair (CI $[-11.2, -5.3]$), and 17\% fewer recovery tokens in total. But the pass-rate part of H2 is \emph{not shown}: BAC recovered 17 of 30 states and B3m 19, a difference of $-6.7$ points (CI $[-23.3, 6.7]$), whose lower bound is far below the $-2$-point margin. Both arms recovered 16 states and neither recovered 10. In three pairs (\emph{passwords} seed 2, \emph{shipping} seeds 1 and 2) BAC reached its repair limit where B3m passed, and in one (\emph{survey} seed 2) the reverse. A plausible explanation, which this experiment does not isolate, is that B3m re-executes the other coders after its checkpoint with fresh samples, which gives it extra attempts, while BAC keeps the outputs it already has: cheaper, but it explores less. The interval is wide, so this is an absence of evidence for non-inferiority rather than evidence of a deficit, and it is the main open question of this evaluation: preserving work is not the same as preserving success.
+
+\begin{table}[tb]
+\centering\footnotesize
+\caption{Held-out matched recovery from forked failure states: shared injected failure, shared frozen repair, no faults after the fork. C/E/D: pairs where BAC was cheaper, equal, dearer.}
+\label{tab:recovery}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & System & Pass & Rec.\ tokens & Exec. & C/E/D \\
+\midrule
+GPT-5.4 & BAC & 29/29 & 130{,}694 & 358 & 6/22/1 \\
+ & B3m & 29/29 & 145{,}093 & 454 & --- \\
+GPT-5.2 & BAC & 17/30 & 415{,}952 & 712 & 21/4/5 \\
+ & B3m & 19/30 & 503{,}144 & 964 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{H3 and H4: halts and duplicates.} No system halted for review in the main grid. Under faults, BAC and B3m recorded no duplicate write with either model; B1a, B1 and B2 recorded 72, 76 and 84 (20--22 at $p = 0.15$, 52--62 at $p = 0.30$). The counts are identical across the two models because fault draws are seeded by task and seed, so they fall on the same baseline write calls whichever model runs. B1a respects the budget and still duplicates, so the duplicates come from the missing reconciliation, not from budget handling.
+
+\paragraph{Torn writes.} Table~\ref{tab:torn}. When a write fault can leave a half-written file, BAC and B3m halt for review in 11.2\% (GPT-5.4) and 10.4\% (GPT-5.2) of runs, with the same status in every paired run (no discordant pair; see above); they still record no duplicate write, against 75--93 for the baselines. The halts cost pass rate: at $2\times$ BAC trails B1a by $-18.3$ points with GPT-5.4 (CI $[-31.7, -5.0]$) and $-15.0$ with GPT-5.2 ($[-28.3, -3.3]$), and by $-10.0$ and $-6.7$ at $4\times$ and $8\times$. Unlike the main grid, the $2\times$ intervals exclude 0. This is the total pass-rate gap between the systems, not an estimate of the effect of halts alone: BAC's failures here are 25--27 review halts and 64--70 budget stops, and BAC differs from B1a in more than its halt policy. The halts themselves are what Proposition~\ref{prop:dup} requires: BAC cannot tell its own partial effect from someone else's.
+
+\begin{table}[tb]
+\centering\footnotesize
+\caption{Held-out torn-write condition (240 runs per system and model): pass rate (\%), review halts and duplicate writes. B3m is identical to BAC; $8\times$ equals $4\times$ except B1 with GPT-5.4 (93.3).}
+\label{tab:torn}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & System & $2\times$ & $4\times$ & Halts & Dup. \\
+\midrule
+GPT-5.4 & BAC, B3m & 71.7 & 85.0 & 11.2\% & 0 \\
+ & B1a & 90.0 & 95.0 & 0\% & 77 \\
+ & B1 & 90.0 & 95.0 & 0\% & 93 \\
+ & B2 & 95.0 & 100 & 0\% & 90 \\
+\midrule
+GPT-5.2 & BAC, B3m & 71.7 & 85.0 & 10.4\% & 0 \\
+ & B1a & 86.7 & 91.7 & 0\% & 75 \\
+ & B1 & 93.3 & 95.0 & 0\% & 81 \\
+ & B2 & 93.3 & 100 & 0\% & 89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Artifact.} The frozen protocol, model and API settings, task and seed manifests, raw per-run outcomes, analysis and figure scripts, and all source and tests are in one repository, which is private at the time of writing and will be released as an immutable tag; until then the results cannot be reproduced independently.
+\smallskip
+\noindent{\small\href{https://doi.org/10.5281/zenodo.24842452}{%
+  \colorbox{black!70}{\textcolor{white}{\sffamily\bfseries DOI}}%
+  \colorbox{green!55!black}{\textcolor{white}{\sffamily 10.5281/zenodo.24842452}}}\par}
+
+\begin{algorithm*}[tp]
+\caption{Recovery: recheck, then execute; writes reconciled per scope}
+\label{alg:recover}
+\footnotesize
+\begin{algorithmic}[1]
+\Procedure{Recover}{$G_r, \xi, T$} \Comment{$\xi$: trigger; $T$: non-retryable causes; $\Lambda$: repair locus}
+  \If{\textbf{not} \textsc{Admit}(\textsc{ClassificationCost})} \textbf{raise} \st{BudgetStop} \EndIf \Comment{controller finalizes}
+  \For{each scope log $L$} $L.\textsc{Reconcile}()$ \EndFor
+  \State $\Lambda \gets \emptyset$ \textbf{if} $\xi = \bot$ \textbf{or} \textsc{Retryable}$(\xi)$ \textbf{else} $\bigcup_{t \in T} \textsc{RepairLocus}(t, \delta_t)$
+  \If{some $t \in T$ has an empty locus} \textbf{raise} \st{Unrepairable} \EndIf
+  \If{$\Lambda \ne \emptyset$} $(G_{r+1}, \Lambda') \gets \textsc{NextInstance}(G_r, \Lambda, (\delta_t))$;\; $C \gets \Lambda'$ \Comment{$\delta$ frozen}
+  \Else\; $G_{r+1} \gets G_r$;\; $C \gets \emptyset$
+  \EndIf
+  \State $C \gets C \cup \{w \in \textsc{Required}(G_{r+1}) : \textbf{not } w.\mathit{rec}.\mathit{ok} \wedge \textbf{not } \textsc{PastCap}(w)\}$;\; $A \gets \emptyset$
+  \For{$w$ in topological order of $G_{r+1}$}
+    \If{some predecessor of $w$ is not in $A$} \textbf{continue} \EndIf \Comment{blocked: record kept, unavailable}
+    \If{\textbf{not} $w.\mathit{rec}.\mathit{ok}$ \textbf{and} \textsc{PastCap}$(w)$ \textbf{and not} \textsc{Settled}$(w)$} \textbf{continue} \EndIf
+    \If{$w \notin C$ \textbf{and} $w.\mathit{rec}.\mathit{ok}$ \textbf{and} \textsc{KeyMatchesNow}$(w)$} $A \gets A \cup \{w\}$;\; \textbf{continue} \EndIf
+    \State $\mathit{old} \gets w.\mathit{rec}$
+    \If{$\varepsilon(w) = \Mutate$}
+      \State $b \gets w.\mathit{log}.\textsc{VersionHash}()$;\; $o \gets \Call{RunMutate}{w, \textsc{Approval}(w)}$ \Comment{rejected/failed: record, \textbf{continue}}
+      \State $w.\mathit{rec} \gets \textsc{MutationRecord}(\mathrm{ok}, \textsc{InputKey}(w), w.\mathit{log}.\textsc{TopId}(), o)$;\; $A \gets A \cup \{w\}$
+      \If{$w.\mathit{log}.\textsc{VersionHash}() \ne b$} $C \gets C \cup \textsc{PostWriteReaders}(w)$ \EndIf
+    \Else
+      \State $K_w \gets \textsc{FullKey}(w)$ \Comment{inputs + pinned bound versions}
+      \If{$\mathit{old}.\mathit{ok}$ \textbf{and} $\mathit{old}.\mathit{key} = K_w$} $A \gets A \cup \{w\}$;\; \textbf{continue} \EndIf \Comment{reuse}
+      \State $o \gets \textsc{Run}(w, \textsc{PinnedView}(w))$ \Comment{on failure: failed record; \textbf{continue}}
+      \State $w.\mathit{rec} \gets \textsc{Ok}(K_w, o)$;\; $A \gets A \cup \{w\}$
+      \If{\textbf{not} $\mathit{old}.\mathit{ok}$ \textbf{or} $H(o) \ne \mathit{old}.\mathit{outHash}$} $C \gets C \cup \mathrm{succ}(w)$ \EndIf \Comment{early cutoff}
+    \EndIf
+  \EndFor
+  \State \Return $(G_{r+1}, \textsc{EvaluateTerminalGuards}(G_{r+1}, A), \Lambda \ne \emptyset)$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm*}
+
+\section{Limitations}
+\label{sec:limits}
+
+\emph{Exclusive scopes}: Proposition~\ref{prop:dup} needs one owner per scope; shared files force a merged node or a halt. \emph{Review halts}: BAC halts on every state its log cannot explain; with torn writes it trailed the admission-only baseline by 15--18 points at $2\times$, a gap to which halts and budget stops both contribute, and which we report rather than tune away. \emph{Fresh samples}: keeping earlier outputs is cheaper but may forgo recoveries that a replay with fresh samples would find. \emph{Declared facts}: the language removes hand-written execution logic but not the facts behind it; scopes, cost bounds, compensators and reconstructions are declared by tool authors, and a wrong scope breaks A2. \emph{Tools}: A1 holds for sandboxed files and builds, not for networked services, where BAC detects but cannot prevent duplicates. \emph{Crashes}: the record store is assumed not to crash. \emph{Conservative admission}: worst-case bounds and the up-front write reservation can refuse work that would fit, which shows as budget stops at $2\times$. \emph{Scope of evaluation}: ten small synthetic held-out tasks, two models from one provider, and recovery measured from one injected failure with a frozen repair; whether the saving grows with workflow depth and comes from early cutoff specifically needs deeper workflows and a forced-replay ablation; SWE-bench, a transactional baseline, cost-driven graph rewrites and the forced-replay ablation are future work. Hard budgets and halt-for-review states make agents easier to bound and audit, but receipts are not a security boundary: sandboxing and permission checks remain necessary.
+
+\section{Conclusions}
+\label{sec:concl}
+
+BAC lets an agent author declare a workflow instead of hand-writing its execution policy. From effect classes, disjoint owned write scopes, version-bound reads and gating guards, the compiler derives budget admission that never exceeds a cap, recovery that re-executes only nodes whose keys changed or whose results are missing or failed, and write reconciliation that never re-dispatches a write to an owned file scope while its effect is present. We proved these properties under stated assumptions and checked the runtime against executable reference models. On held-out tasks under a frozen protocol, with two models, BAC never exceeded a cap and never duplicated a write, while baselines without reconciliation duplicated 72--93 times, including one that respects the budget. The evidence also shows what the guarantees cost. From matched failure states BAC spent 10--17\% fewer recovery tokens than checkpoint recovery, but preserving work is not preserving success: with GPT-5.2 non-inferiority of its recovery pass rate was not shown. Admission does not make the tightest budget usable, and when writes can be torn BAC trails an admission-only baseline by 15--18 points. Declaring effects and dependencies makes recovery cheaper and writes easier to reason about; keeping previous samples can trade away chances to recover, and refusing ambiguous writes can trade away completion. Whether the saving grows with workflow depth, and how much recovery success fresh samples buy, are the next questions.
+
+\section*{\centering\normalfont\small\bfseries DISCLAIMER}
+Claude, OpenAI models are utilized in the BigGraph AI agentic harness, assisted with drafting, coding, and grammar checks. The author verified all code, outputs, and edits, and takes full responsibility for all ideas and claims in this work.
+
+\appendix
+\appendixheadings
+
+\section{Proofs}
+\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:cap}.} All vectors are over (tokens, calls) and compared componentwise. The run starts only if $c_{\mathrm{term}} \le \beta_{\mathrm{add}}$. Define $J_t: U_t + \sum_{w \in I_t} \cmax_w + c_{\mathrm{term}} \le \beta_{\mathrm{add}}$. $J_0$ holds. A dispatch preserves $J_t$, since~\eqref{eq:admit} is $J_t$ with the new node added; a write's compensation and dispatch are reserved together (A3). A completion adds its actual cost, at most $\cmax_w$ by A3, and removes $\cmax_w$. When nothing can be admitted, $V_{\mathrm{term}}$ runs within the reserved $c_{\mathrm{term}}$. \qed
+
+\paragraph{Proposition~\ref{prop:deadline}.} Let $D = B_{\mathrm{lat}} - (\omega_d + c^{\mathrm{lat}}_{\mathrm{term}} + q + \omega_w)$. Every admitted node ends by $D$ unless it is a \Pure{} or \Read{} node cancelled at the deadline; writes are admitted only if their whole reconciliation ends by $D$. The watchdog fires by $D + \omega_w$ and cancelled nodes quiesce by $D + \omega_w + q$ (A6), so $V_{\mathrm{term}}$ ends by $B_{\mathrm{lat}}$. \qed
+
+\emph{Proposition~\ref{prop:cancel}} follows: the watchdog is the only budget-triggered cancellation and cancels only \Pure{} and \Read{} nodes. \qed
+
+\paragraph{Proposition~\ref{prop:dup}.} Fix a scope $S$ with owner $v$ and initial hash $b$. All operations on $S$ hold its lock; no other node (W5, A2), external writer (A4) or late commit (A5) changes it, and compensation behaves as A7 states.
+
+\begin{lemma}
+\label{lem:base}
+At every reconciliation point, either the live view is empty and $H(\sigma|_S) = b$, or it holds one applied entry whose post-state equals $H(\sigma|_S)$.
+\end{lemma}
+\begin{proof}
+By induction. A dispatch happens only from an empty log at verified $b$, so its entry has $\mathrm{pre} = b$. Reconciling it finds $b$ (drop), the predicted post-state (mark applied) or anything else (halt). Compensation (A7) runs only if the scope equals the entry's post-state and removes the entry from the live view only if the scope then equals $b$; otherwise the entry stays live and the run halts. An acknowledgment marks the entry applied with the observed post-state.
+\end{proof}
+(a) A dispatch happens only on an empty live log at a state verified under the lock, after the approval check. An entry leaves the live view only by dropping (state equals its pre-state) or by a compensation verified to restore it (A7), so no application of $(v, k)$ is recorded as present. Because the bytes could still be present, the dispatch step also requires the predicted post-state to differ from the verified state; otherwise the write is elided or halts. (b) Without compensation an applied entry stays live, so a later request for $(v, k)$ is elided. (c) Every unexplained state halts; intents are classified from the intent and the hash alone at every round start and by the finalizer, and an unclassifiable scope makes the run \st{Unresolved}. \qed
+
+\paragraph{Proposition~\ref{prop:min}.} Call a record \emph{current} in round $r$ if it is ok and its key equals the key computed in round $r$ from its available predecessors' outputs and its pinned view. By induction over topological order, every node in the available set $A_r$ is current: it enters $A_r$ only after a matching key check or a successful execution over current predecessors, and never with a predecessor outside $A_r$. This holds whether or not the node is a candidate, so a key that changed while the node was blocked is caught once it unblocks. (a) and (b) follow; (c) holds because the evaluator reads only $A_r$. Pinned views make the bytes a \Read{} observes the bytes its key names. \qed
+
+\section{Recovery procedure}
+\label{app:alg}
+
+
+
+The outer controller calls \textsc{Recover} while the verdict is not a pass and either $r < R_{\max}$ or the trigger is retryable, counts only repair rounds against $R_{\max}$, and routes every stop through the finalizer once. \textsc{PastCap} means more than $k_{\mathrm{retry}}$ failures under the current key; \textsc{Settled} holds for a write whose top log entry carries its current key and is applied, so it may complete past its cap. Completing a settled write never dispatches the tool, but it may reconstruct the output. Reconstruction from state is a deterministic function of the verified post-state snapshot and the payload, so it makes no fallible call. Reconstruction by a call is fallible; it runs under the write's reservation and gets no retry of its own: if it fails or times out, the run halts with \st{RequiresReview}, because the effect is verified but its result is unavailable. A settled writer therefore makes at most one fallible call per key, and the round bound of Section~\ref{sec:recheck} is unchanged. Every write tool in our experiments reconstructs from state.
+
+\section{BAC-Build-local}
+\label{app:bench}
+Each task is a package of four modules with a visible test file per module and a hidden test file for the oracle. Two modules carry independent seeded bugs, and the issue text describes the symptoms, not the files. Held-out tasks: \emph{grades}, \emph{cart}, \emph{climate}, \emph{library}, \emph{matrix}, \emph{router}, \emph{jobs}, \emph{passwords}, \emph{survey} and \emph{shipping}; in \emph{cart}, \emph{climate}, \emph{router} and \emph{shipping} one bug also fails a caller's tests. A test checks that each buggy original fails the visible tests, that the gold fix passes visible and hidden tests, that reverting any one gold file fails the visible tests, and that every function a hidden test calls is also called by a visible test.
+
+\bibliographystyle{JHEP}
+\bibliography{refs}
+
+\end{document}

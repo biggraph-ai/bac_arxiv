@@ -1,0 +1,125 @@
+
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
+
+\bibitem{liu2026graph}
+H.~Liu, Y.~Chen, Z.~Qiu, Y.~Zhang, J.~Zhong, W.~Wang et~al.,
+  \emph{Graph-mediated large language model systems in the agentic era:
+  Reasoning, knowledge, retrieval, execution, and coordination}, {\emph{arXiv
+  preprint arXiv:2611.05953} (2026) }.
+
+\bibitem{mokhov2018build}
+A.~Mokhov, N.~Mitchell and S.~Peyton~Jones, \emph{Build systems {\`a} la
+  carte}, {\emph{Proceedings of the ACM on Programming Languages} {\bfseries 2}
+  (2018) 79:1}.
+
+\bibitem{mohammadi2026atomix}
+B.~Mohammadi, N.~Potamitis, L.~Klein, A.~Arora and L.~Bindschaedler,
+  \emph{Atomix: Timely, transactional tool use for reliable agentic workflows},
+  {\emph{arXiv preprint arXiv:2602.14849} (2026) }.
+
+\bibitem{chang2025sagallm}
+E.Y.~Chang and L.~Geng, \emph{{SagaLLM}: Context management, validation, and
+  transaction guarantees for multi-agent {LLM} planning}, {\emph{arXiv preprint
+  arXiv:2503.11951} (2025) }.
+
+\bibitem{arslan2026janus}
+M.~Arslan, \emph{Janus: Evidence-before-effect sagas and offline-verifiable
+  provenance for agentic {LLMs}}, {\emph{arXiv preprint arXiv:2609.38266}
+  (2026) }.
+
+\bibitem{garciamolina1987sagas}
+H.~Garcia-Molina and K.~Salem, \emph{Sagas},  in \emph{Proceedings of the ACM
+  SIGMOD International Conference on Management of Data}, pp.~249--259, 1987.
+
+\bibitem{li2026exactlyonce}
+J.~Li, \emph{Where does exactly-once live? {M}odel, harness, and tool-contract
+  effects on duplicate side effects in {LLM} agents}, {\emph{arXiv preprint
+  arXiv:2609.29095} (2026) }.
+
+\bibitem{mansoor2026verified}
+I.K.~Mansoor, A.~Phadke and P.~Rana, \emph{Verified tool calls improve {LLM}
+  agent reliability under non-atomic failures}, {\emph{arXiv preprint
+  arXiv:2608.02645} (2026) }.
+
+\bibitem{liu2026retrybench}
+Y.~Liu, Y.~Liu and Q.~Lu, \emph{{RetryBench}: Separating retry permission from
+  recovery outcomes in {GPT} tool use}, {\emph{arXiv preprint arXiv:2610.15884}
+  (2026) }.
+
+\bibitem{ye2026contracts}
+Q.~Ye and J.~Tan, \emph{Agent contracts: A formal framework for
+  resource-bounded autonomous {AI} systems}, {\emph{arXiv preprint
+  arXiv:2601.08815} (2026) }.
+
+\bibitem{khan2026tokenbudgets}
+S.~Khan, \emph{Token budgets: An empirical catalog of 63 {LLM}-agent
+  budget-overrun incidents, with an affine-typed {Rust} mitigation as a case
+  study}, {\emph{arXiv preprint arXiv:2606.04056} (2026) }.
+
+\bibitem{wang2026mcpp}
+X.~Wang, Z.~Liu, S.~Feng, P.~Yuan, Y.~Li, J.~Shi et~al., \emph{On time, within
+  budget: Constraint-driven online resource allocation for agentic workflows},
+  {\emph{arXiv preprint arXiv:2605.06110} (2026) }.
+
+\bibitem{ouyang2026tokencast}
+C.~Ouyang, L.~Yue, L.~Zheng, H.~Guo, S.~Xu, Y.~Wang et~al., \emph{{TokenCast}:
+  Forecasting token consumption during {LLM} agent execution}, {\emph{arXiv
+  preprint arXiv:2609.35760} (2026) }.
+
+\bibitem{chen2024frugalgpt}
+L.~Chen, M.~Zaharia and J.~Zou, \emph{{FrugalGPT}: How to use large language
+  models while reducing cost and improving performance}, {\emph{Transactions on
+  Machine Learning Research} (2024) }.
+
+\bibitem{khattab2024dspy}
+O.~Khattab, A.~Singhvi, P.~Maheshwari, Z.~Zhang, K.~Santhanam, S.~Vardhamanan
+  et~al., \emph{{DSPy}: Compiling declarative language model calls into
+  state-of-the-art pipelines},  in \emph{International Conference on Learning
+  Representations (ICLR)}, 2024.
+
+\bibitem{kim2024llmcompiler}
+S.~Kim, S.~Moon, R.~Tabrizi, N.~Lee, M.W.~Mahoney, K.~Keutzer et~al., \emph{An
+  {LLM} compiler for parallel function calling},  in \emph{Proceedings of the
+  41st International Conference on Machine Learning (ICML)}, vol.~235 of
+  \emph{PMLR}, pp.~24370--24391, 2024.
+
+\bibitem{zheng2024sglang}
+L.~Zheng, L.~Yin, Z.~Xie, C.~Sun, J.~Huang, C.H.~Yu et~al., \emph{{SGLang}:
+  Efficient execution of structured language model programs},  in
+  \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~37,
+  2024.
+
+\bibitem{beurerkellner2023lmql}
+L.~Beurer-Kellner, M.~Fischer and M.~Vechev, \emph{Prompting is programming: A
+  query language for large language models},  in \emph{ACM SIGPLAN Conference
+  on Programming Language Design and Implementation (PLDI)}, 2023.
+
+\bibitem{willard2023outlines}
+B.T.~Willard and R.~Louf, \emph{Efficient guided generation for large language
+  models}, {\emph{arXiv preprint arXiv:2307.09702} (2023) }.
+
+\bibitem{ugare2025syncode}
+S.~Ugare, T.~Suresh, H.~Kang, S.~Misailovic and G.~Singh, \emph{{SynCode}:
+  {LLM} generation with grammar augmentation}, {\emph{Transactions on Machine
+  Learning Research} (2025) }.
+
+\bibitem{ro2025sherlock}
+Y.~Ro, H.~Qiu, {\'I}.~Goiri, R.~Fonseca, R.~Bianchini, A.~Akella et~al.,
+  \emph{Sherlock: Reliable and efficient agentic workflow execution},
+  {\emph{arXiv preprint arXiv:2511.00330} (2025) }.
+
+\bibitem{keetha2026panini}
+N.~Keetha, ``Panini: an orchestration language for agent workflows.''
+  \url{https://doi.org/10.5281/zenodo.23497628}, 2026.
+\newblock 10.5281/zenodo.23497628.
+
+\bibitem{acar2005self}
+U.A.~Acar, \emph{Self-Adjusting Computation}, Ph.D. thesis, Carnegie Mellon
+  University, 2005.
+
+\bibitem{hammer2014adapton}
+M.A.~Hammer, Y.P.~Khoo, M.~Hicks and J.S.~Foster, \emph{Adapton: Composable,
+  demand-driven incremental computation},  in \emph{ACM SIGPLAN Conference on
+  Programming Language Design and Implementation (PLDI)}, 2014.
+
+\end{thebibliography}\endgroup
