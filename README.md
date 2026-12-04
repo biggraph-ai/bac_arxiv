@@ -1,5 +1,5 @@
 # BAC: a Budgeted Agent Compiler
-
+https://doi.org/10.5281/zenodo.24842452
 BAC is an execution layer for tool-using LLM agents. It compiles a workflow into a typed dataflow graph. The graph's nodes are LLM calls, tools and guards, and each node is Pure, Read or Mutate. BAC runs that graph with three guarantees:
 
 - **Hard budgets:** admission control over tokens, tool calls and latency, with a reserve that pays for final verification.
